@@ -1,0 +1,5 @@
+{
+  "manifest": "src/video_production/SMART_TOOL.md",
+  "cli_argv": ["video-production"],
+  "deterministic_smoke": ["manifest"]
+}
