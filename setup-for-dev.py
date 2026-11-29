@@ -9,13 +9,21 @@ import subprocess
 
 REFERENCE_ROOT = Path(__file__).parent / "reference"
 REFERENCES = [
+    "https://github.com/AcademySoftwareFoundation/OpenTimelineIO",
+    "https://github.com/AcademySoftwareFoundation/xstudio",
     "https://github.com/agentskills/agentskills",
     "https://github.com/anthropics/claude-agent-sdk-python",
     "https://github.com/astral-sh/uv",
     "https://github.com/DavidKoleczek/3d-modeling-smart-tool",
     "https://github.com/DavidKoleczek/image-design-smart-tool",
+    "https://github.com/DavidKoleczek/my-design-systems",
+    "https://github.com/DavidKoleczek/reference-store",
+    "https://github.com/FFmpeg/FFmpeg",
     "https://github.com/microsoft/amplifier-smart-tools",
+    "https://github.com/modelcontextprotocol/ext-apps",
+    "https://github.com/modelcontextprotocol/python-sdk",
     "https://github.com/openai/codex",
+    "https://github.com/Vanilagy/mediabunny",
 ]
 
 

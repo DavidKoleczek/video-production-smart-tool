@@ -64,10 +64,18 @@ They are shallow clones of the main branch only, always gitignored, and never di
 `uv run setup-for-dev.py` clones any that are missing, so a fresh clone of this repository recovers them.
 The repositories are (add to the list as more are needed, the one exception to modifying this file):
 
+- https://github.com/AcademySoftwareFoundation/OpenTimelineIO
+- https://github.com/AcademySoftwareFoundation/xstudio
 - https://github.com/agentskills/agentskills
 - https://github.com/anthropics/claude-agent-sdk-python
 - https://github.com/astral-sh/uv
 - https://github.com/DavidKoleczek/3d-modeling-smart-tool
 - https://github.com/DavidKoleczek/image-design-smart-tool
+- https://github.com/DavidKoleczek/my-design-systems
+- https://github.com/DavidKoleczek/reference-store
+- https://github.com/FFmpeg/FFmpeg
 - https://github.com/microsoft/amplifier-smart-tools
+- https://github.com/modelcontextprotocol/ext-apps
+- https://github.com/modelcontextprotocol/python-sdk
 - https://github.com/openai/codex
+- https://github.com/Vanilagy/mediabunny
