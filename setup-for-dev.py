@@ -19,9 +19,11 @@ REFERENCES = [
     "https://github.com/DavidKoleczek/my-design-systems",
     "https://github.com/DavidKoleczek/reference-store",
     "https://github.com/FFmpeg/FFmpeg",
+    "https://github.com/heygen-com/hyperframes",
     "https://github.com/microsoft/amplifier-smart-tools",
     "https://github.com/modelcontextprotocol/ext-apps",
     "https://github.com/modelcontextprotocol/python-sdk",
+    "https://github.com/obsproject/obs-studio",
     "https://github.com/openai/codex",
     "https://github.com/Vanilagy/mediabunny",
 ]

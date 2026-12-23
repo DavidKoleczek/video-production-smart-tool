@@ -62,6 +62,7 @@ It is a Smart Tool conforms to Microsoft's [Amplifier Smart Tool Spec](https://g
 `reference/` holds the repositories to read rather than recall while developing this tool.
 They are shallow clones of the main branch only, always gitignored, and never discovered by tests, formatters, or type checks.
 `uv run setup-for-dev.py` clones any that are missing, so a fresh clone of this repository recovers them.
+`reference/adhoc/` can contain other local references that should not be left out of the repo's contents.
 The repositories are (add to the list as more are needed, the one exception to modifying this file):
 
 - https://github.com/AcademySoftwareFoundation/OpenTimelineIO
@@ -74,8 +75,10 @@ The repositories are (add to the list as more are needed, the one exception to m
 - https://github.com/DavidKoleczek/my-design-systems
 - https://github.com/DavidKoleczek/reference-store
 - https://github.com/FFmpeg/FFmpeg
+- https://github.com/heygen-com/hyperframes
 - https://github.com/microsoft/amplifier-smart-tools
 - https://github.com/modelcontextprotocol/ext-apps
 - https://github.com/modelcontextprotocol/python-sdk
+- https://github.com/obsproject/obs-studio
 - https://github.com/openai/codex
 - https://github.com/Vanilagy/mediabunny

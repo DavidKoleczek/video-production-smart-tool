@@ -79,7 +79,7 @@ split-on-trailing-comma = false
 ban-relative-imports = "all"
 
 [tool.ty.src]
-exclude = ["reference"]
+exclude = [".video-production", "reference"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
