@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "kind": "generator",
+  "title": "Caption",
+  "description": "What is being said, at the bottom of the picture. Use one clip for each line, as long as it is spoken.",
+  "category": "Titles",
+  "duration": 3,
+  "params": [
+    {
+      "id": "text",
+      "label": "Text",
+      "type": "text",
+      "default": "What is being said, a line or two at a time",
+      "multiline": true
+    },
+    {
+      "id": "follow",
+      "label": "Follows the voice",
+      "type": "choice",
+      "default": "none",
+      "choices": [
+        {
+          "value": "none",
+          "label": "No"
+        },
+        {
+          "value": "word",
+          "label": "Lights up each word"
+        },
+        {
+          "value": "build",
+          "label": "Shows words as they come"
+        }
+      ]
+    },
+    {
+      "id": "font",
+      "label": "Font",
+      "type": "choice",
+      "default": "geist",
+      "choices": [
+        {
+          "value": "geist",
+          "label": "Geist"
+        },
+        {
+          "value": "mono",
+          "label": "Geist Mono"
+        },
+        {
+          "value": "humanist",
+          "label": "Humanist"
+        },
+        {
+          "value": "condensed",
+          "label": "Condensed"
+        },
+        {
+          "value": "book",
+          "label": "Book serif"
+        },
+        {
+          "value": "contrast",
+          "label": "High-contrast serif"
+        },
+        {
+          "value": "slab",
+          "label": "Slab serif"
+        }
+      ],
+      "group": "Type"
+    },
+    {
+      "id": "size",
+      "label": "Size",
+      "type": "number",
+      "default": 4.6,
+      "description": "The height of its letters' line, as a part of the canvas's height",
+      "group": "Type",
+      "unit": "%",
+      "min": 0.5,
+      "max": 100,
+      "soft_max": 30,
+      "step": 0.1
+    },
+    {
+      "id": "weight",
+      "label": "Weight",
+      "type": "number",
+      "default": 550,
+      "group": "Type",
+      "min": 100,
+      "max": 900,
+      "step": 10
+    },
+    {
+      "id": "color",
+      "label": "Text",
+      "type": "color",
+      "default": "#ffffff",
+      "group": "Color"
+    },
+    {
+      "id": "accent",
+      "label": "Word being said",
+      "type": "color",
+      "default": "#ffd166",
+      "group": "Color"
+    },
+    {
+      "id": "plate",
+      "label": "Plate",
+      "type": "color",
+      "default": "#0c0f13c7",
+      "description": "What is behind the text; fully transparent for none",
+      "group": "Color"
+    }
+  ]
+}

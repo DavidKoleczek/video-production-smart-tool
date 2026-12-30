@@ -1,0 +1,16 @@
+# Written by video-production when it is missing, and never changed after that, so edit it as the project needs.
+# It keeps what someone else needs to go on with a video.
+
+# The tool's own files, such as chats and caches, except the versions of each video.
+**/.agents/*
+!**/.agents/versions/
+**/.agents/versions/*.lock
+
+# References are often large, or the work of others.
+**/.references/
+
+# Exports can be made again.
+/*/exports/
+
+# Files that were not written to the end.
+*.tmp

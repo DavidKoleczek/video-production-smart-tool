@@ -1,0 +1,121 @@
+/* Technical Pastel typography and list styling for Plan ProseMirror / Tiptap editors. */
+
+.plan-editor {
+  position: relative;
+}
+
+.plan-editor .tiptap {
+  outline: none;
+  color: var(--ink);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Narration / voice transcript: generous reading and writing scale. */
+.plan-editor--narration .tiptap {
+  font-size: 15px;
+  line-height: 1.7;
+  letter-spacing: -0.005em;
+  min-height: 2.75rem;
+}
+
+.plan-editor--narration .tiptap p {
+  margin: 0;
+}
+
+.plan-editor--narration .tiptap p + p {
+  margin-top: 0.7rem;
+}
+
+/* Section details bullet editor: clean editorial size and comfortable vertical rhythm. */
+.plan-editor--bullets .tiptap {
+  font-size: 14.5px;
+  line-height: 1.65;
+  min-height: 2.5rem;
+}
+
+.plan-editor--bullets .tiptap p {
+  margin: 0;
+}
+
+.plan-editor--bullets .tiptap p + p {
+  margin-top: 0.4rem;
+}
+
+.plan-editor .tiptap ul {
+  list-style-type: disc;
+  padding-left: 1.3rem;
+  margin: 0;
+}
+
+.plan-editor .tiptap ul ul {
+  list-style-type: circle;
+  margin-top: 0.25rem;
+}
+
+.plan-editor .tiptap ul ul ul {
+  list-style-type: square;
+}
+
+.plan-editor .tiptap ol {
+  list-style-type: decimal;
+  padding-left: 1.45rem;
+  margin: 0;
+}
+
+.plan-editor .tiptap li {
+  margin: 0.36rem 0;
+  padding-left: 0.25rem;
+}
+
+.plan-editor .tiptap li:first-child {
+  margin-top: 0;
+}
+
+.plan-editor .tiptap li:last-child {
+  margin-bottom: 0;
+}
+
+.plan-editor .tiptap li::marker {
+  color: var(--ink-faint);
+}
+
+.plan-editor .tiptap strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.plan-editor .tiptap em {
+  font-style: italic;
+}
+
+.plan-editor .tiptap code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  font-weight: 500;
+  background-color: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.06em 0.35em;
+  color: var(--ink);
+}
+
+/* Inline bracketed cues like [measured], [short pause], [softly] inside voice transcripts. */
+.plan-cue {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-ink);
+  background-color: var(--accent-soft);
+  border-radius: 4px;
+  padding: 0.08em 0.38em;
+}
+
+/* Tiptap Placeholder decoration */
+.plan-editor .tiptap .is-empty::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: var(--ink-faint);
+  pointer-events: none;
+}

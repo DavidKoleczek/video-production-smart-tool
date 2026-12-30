@@ -1,0 +1,113 @@
+{
+  "format": 1,
+  "kind": "generator",
+  "title": "Callout",
+  "description": "A ring on a spot, a line, and a label. Use it to point at a button or a detail in a screen recording.",
+  "category": "Motion graphics",
+  "duration": 4,
+  "params": [
+    {
+      "id": "text",
+      "label": "Label",
+      "type": "text",
+      "default": "Click here"
+    },
+    {
+      "id": "detail",
+      "label": "Detail",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "id": "x",
+      "label": "Across",
+      "type": "number",
+      "default": 38,
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "group": "Spot"
+    },
+    {
+      "id": "y",
+      "label": "Down",
+      "type": "number",
+      "default": 58,
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "group": "Spot"
+    },
+    {
+      "id": "ring",
+      "label": "Ring",
+      "type": "number",
+      "default": 7,
+      "description": "Its size, as a part of the canvas's height",
+      "group": "Spot",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "soft_max": 30,
+      "step": 0.1
+    },
+    {
+      "id": "label_x",
+      "label": "Across",
+      "type": "number",
+      "default": 56,
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "group": "Label"
+    },
+    {
+      "id": "label_y",
+      "label": "Down",
+      "type": "number",
+      "default": 32,
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "group": "Label"
+    },
+    {
+      "id": "size",
+      "label": "Size",
+      "type": "number",
+      "default": 4,
+      "description": "The height of its letters' line, as a part of the canvas's height",
+      "group": "Label",
+      "unit": "%",
+      "min": 0.5,
+      "max": 100,
+      "soft_max": 30,
+      "step": 0.1
+    },
+    {
+      "id": "accent",
+      "label": "Accent",
+      "type": "color",
+      "default": "#ff6b4a",
+      "group": "Color"
+    },
+    {
+      "id": "color",
+      "label": "Text",
+      "type": "color",
+      "default": "#12161c",
+      "group": "Color"
+    },
+    {
+      "id": "plate",
+      "label": "Plate",
+      "type": "color",
+      "default": "#ffffff",
+      "group": "Color"
+    }
+  ]
+}

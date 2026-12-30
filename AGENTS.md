@@ -4,11 +4,10 @@ It is a Smart Tool conforms to Microsoft's [Amplifier Smart Tool Spec](https://g
 ## Orientation
 
 - If not already, set up the environment by following CONTRIBUTING.md. It also has every command for linting, formatting, type checking, and testing.
-- After making changes, `prek run --all-files` and `uv run pytest` must pass before the work is done. The slow tests should only be run when the changes touch that code.
-- `docs/00-vision.md` is the source of truth for what this tool is and is not, and `docs/01-library.md` for what it exposes. Then `README.md` and `CONTRIBUTING.md`, then the rest of `docs/`. Both are written for people and stay concise. When work changes any of them, propose the doc updates at the end and call out contradictions.
+- After making changes, `prek run --all-files` and `uv run pytest` must pass before the work is done. A hook whose only failure is `files were modified by this hook` has already fixed the issue so don't run it again. The slow tests should only be run when the changes touch that code. You do not need to run the conformance kit after everything is already setup.
+- `docs/00-vision.md` is the source of truth for what this tool is and is not, and `docs/03-library.md` for what it exposes. Then `README.md` and `CONTRIBUTING.md`, then the rest of `docs/`. Both are written for people and stay concise. Do not change the vision without the user's consent.
 - The library is the tool. Every capability lives in the library and is reachable from `lib.py`. The CLI and any other surface are thin wrappers: argument parsing and I/O conventions, then a call into the library. Capability that exists only in a wrapper is a defect.
 - Each domain capability lives in `capabilities/<name>/`, with its prompts and templates anywhere under that folder. `lib.py` imports it and is the only place that does. `core/` holds only what every smart tool has: the manifest and the skill.
-- Every capability is deterministic and runs with no model provider configured. A model-backed capability needs an intelligence layer, an `Intelligence` interface it runs through instead of an SDK directly; this tool has none to build on.
 - A capability is its code, a row in `CAPABILITIES`, and a `skill_<capability>.md` anywhere under `capabilities/<name>/` carrying its arguments, a worked invocation, and its expected result. `<command> --help` renders that skill, `<command> -h` stays the terse generated summary, and the tool's own skill stays a router pointing at both.
 - Failures name what went wrong and how to fix it. These should be surfaced when the library or other surface is used. Listing all possible failures in skills or docs is not appropriate. The caller is usually an agent.
 - The `Repository` URL under `[project.urls]` in `pyproject.toml` is the tool's canonical source: `--help` carries it, so an agent that can run the tool but not read its files still finds the docs, and every install instruction in `README.md`, `SMART_TOOL.md`, and the skill is built on it.
@@ -28,7 +27,9 @@ It is a Smart Tool conforms to Microsoft's [Amplifier Smart Tool Spec](https://g
 - Never do any git operations (staging, committing, pushing, branches, etc.) without the user explicitly asking.
 - Commit messages are short, like the existing history. Never credit yourself in a commit, as a co-author or in the message.
 - Do not read into too much what files I have open or what lines I am highlighting.
+- When developing UX, never include text the user can act without. Don't over-explain, especially with sublabels
 - Comments, docs, and anything committed should state rationale and facts only. No internal details, plans, chat messages, and so forth.
+- Search with `rg`, or `git grep --untracked` where it is missing. `grep -r` is far slower and also reads everything gitignored. To search `reference/`, name one repository in it, such as `rg <pattern> reference/codex`.
 
 ## Python Development Instructions
 
@@ -52,6 +53,21 @@ It is a Smart Tool conforms to Microsoft's [Amplifier Smart Tool Spec](https://g
 - Run `prek run --all-files` when you are done with code changes and fix everything it reports; it runs the lock, lint, format, and type checks.
 - NEVER add a bare `*,` keyword-only marker to a function signature. Write plain positional-or-keyword parameters and call them by keyword.
 
+## Rust Development Instructions
+
+- The Windows app in `windows/` is Rust. Run cargo from that folder. Its toolchain is pinned in `rust-toolchain.toml`.
+- The version, the repository, the wheel, the skill, and the icon come from `build.rs`. NEVER copy them into the crate.
+- Keep `unsafe` in the module that wraps the Win32 calls, and give every block a `// SAFETY:` comment.
+- NEVER use `#[allow(...)]` to quiet a lint. It is better to leave the issue and have the user work with you to fix it.
+- When adding new dependencies, you **must** use `cargo add <crate>`, and only take a version at least 5 days old.
+- Try changes in the sandbox CONTRIBUTING.md describes, never against the real install.
+- Run `uv run build-windows.py test` when you are done with code changes, besides `prek run --all-files`.
+
+## App Development Practices
+
+- While trying out a change to the app, run only `pnpm --dir app build` and reload the browser. If the page misbehaves, run `pnpm --dir app typecheck`. prek runs every check at the end.
+- When waiting for something in the app with a browser, use a timeout of about 5 seconds, unless it is known to take longer. If it runs out, take a snapshot to see what is there before waiting again.
+
 ## Key Files
 
 @CONTRIBUTING.md
@@ -62,7 +78,6 @@ It is a Smart Tool conforms to Microsoft's [Amplifier Smart Tool Spec](https://g
 `reference/` holds the repositories to read rather than recall while developing this tool.
 They are shallow clones of the main branch only, always gitignored, and never discovered by tests, formatters, or type checks.
 `uv run setup-for-dev.py` clones any that are missing, so a fresh clone of this repository recovers them.
-`reference/adhoc/` can contain other local references that should not be left out of the repo's contents.
 The repositories are (add to the list as more are needed, the one exception to modifying this file):
 
 - https://github.com/AcademySoftwareFoundation/OpenTimelineIO
@@ -70,15 +85,23 @@ The repositories are (add to the list as more are needed, the one exception to m
 - https://github.com/agentskills/agentskills
 - https://github.com/anthropics/claude-agent-sdk-python
 - https://github.com/astral-sh/uv
+- https://github.com/charmbracelet/vhs
 - https://github.com/DavidKoleczek/3d-modeling-smart-tool
+- https://github.com/DavidKoleczek/audio-production-smart-tool
 - https://github.com/DavidKoleczek/image-design-smart-tool
-- https://github.com/DavidKoleczek/my-design-systems
 - https://github.com/DavidKoleczek/reference-store
 - https://github.com/FFmpeg/FFmpeg
+- https://github.com/GStreamer/gstreamer
 - https://github.com/heygen-com/hyperframes
 - https://github.com/microsoft/amplifier-smart-tools
 - https://github.com/modelcontextprotocol/ext-apps
 - https://github.com/modelcontextprotocol/python-sdk
 - https://github.com/obsproject/obs-studio
 - https://github.com/openai/codex
+- https://github.com/tauri-apps/tao
+- https://github.com/tauri-apps/tray-icon
+- https://github.com/tauri-apps/wry
+- https://github.com/trycua/cua
 - https://github.com/Vanilagy/mediabunny
+- https://github.com/vercel-labs/agent-browser
+- https://github.com/vercel-labs/skills

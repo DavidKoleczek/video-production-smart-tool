@@ -1,0 +1,1 @@
+- The video is not exported when you finish. Run `export` only when the user asked for a file.

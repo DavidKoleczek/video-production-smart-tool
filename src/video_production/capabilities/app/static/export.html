@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Export</title>
+    <script type="module" crossorigin src="./assets/export-CkUx1Ksn.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="./assets/sound-DQfSL_ms.js">
+    <link rel="modulepreload" crossorigin href="./assets/scene-CGFliUIz.js">
+    <link rel="stylesheet" crossorigin href="./assets/scene-BUS_lRMD.css">
+    <link rel="stylesheet" crossorigin href="./assets/export-Cy7_LrpV.css">
+  </head>
+  <body>
+    <!-- What is in a canvas is laid out and drawn, but only into the canvas. -->
+    <canvas id="picture">
+      <div id="canvas" class="fill"></div>
+    </canvas>
+    <!-- BT.709 with brightness from 16 to 235 and color from 16 to 240, before an encoder that takes both for all of 0 to
+    255: each color is brought in by 219/255 along its brightness and by 224/255 away from it. -->
+    <svg width="0" height="0">
+      <filter id="limited" color-interpolation-filters="sRGB">
+        <feColorMatrix
+          values="0.874263 -0.014024 -0.001416 0 0.062745
+                  -0.004169 0.864408 -0.001416 0 0.062745
+                  -0.004169 -0.014024 0.877016 0 0.062745
+                  0 0 0 1 0"
+        />
+      </filter>
+    </svg>
+  </body>
+</html>

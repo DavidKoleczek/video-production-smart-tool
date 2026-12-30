@@ -1,0 +1,1 @@
+- The tool exports the video by itself once you finish, to `exports/$latest.mp4`. Don't run `export`, unless you want to check something in the file itself, the user asked for a file, such as with another name or size, etc.

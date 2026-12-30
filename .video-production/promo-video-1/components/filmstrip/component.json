@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "kind": "generator",
+  "title": "Filmstrip wordmark",
+  "description": "A filmstrip runs out and the product name appears on the beat. The closing card adds the repository and footage credit.",
+  "category": "Titles",
+  "entry": "index.js",
+  "duration": 3.5,
+  "params": [
+    {
+      "id": "closing",
+      "label": "End card",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "title",
+      "label": "Name",
+      "type": "text",
+      "default": "Video Production"
+    },
+    {
+      "id": "address",
+      "label": "Address",
+      "type": "text",
+      "default": "github.com/DavidKoleczek/video-production-smart-tool"
+    },
+    {
+      "id": "credit",
+      "label": "Credit",
+      "type": "text",
+      "default": "Archival footage courtesy of NASA"
+    },
+    {
+      "id": "accent",
+      "label": "Accent",
+      "type": "color",
+      "default": "#b39df2"
+    }
+  ]
+}

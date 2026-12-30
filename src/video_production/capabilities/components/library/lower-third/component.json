@@ -1,0 +1,110 @@
+{
+  "format": 1,
+  "kind": "generator",
+  "title": "Lower third",
+  "description": "A name and a role in a lower corner. Use it to introduce a person who is on screen, or a place.",
+  "category": "Titles",
+  "duration": 5,
+  "params": [
+    {
+      "id": "name",
+      "label": "Name",
+      "type": "text",
+      "default": "Ada Lovelace"
+    },
+    {
+      "id": "role",
+      "label": "Role",
+      "type": "text",
+      "default": "Mathematician"
+    },
+    {
+      "id": "side",
+      "label": "Side",
+      "type": "choice",
+      "default": "left",
+      "choices": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "id": "font",
+      "label": "Font",
+      "type": "choice",
+      "default": "geist",
+      "choices": [
+        {
+          "value": "geist",
+          "label": "Geist"
+        },
+        {
+          "value": "mono",
+          "label": "Geist Mono"
+        },
+        {
+          "value": "humanist",
+          "label": "Humanist"
+        },
+        {
+          "value": "condensed",
+          "label": "Condensed"
+        },
+        {
+          "value": "book",
+          "label": "Book serif"
+        },
+        {
+          "value": "contrast",
+          "label": "High-contrast serif"
+        },
+        {
+          "value": "slab",
+          "label": "Slab serif"
+        }
+      ],
+      "group": "Type"
+    },
+    {
+      "id": "size",
+      "label": "Size",
+      "type": "number",
+      "default": 5.6,
+      "description": "The height of its letters' line, as a part of the canvas's height",
+      "group": "Type",
+      "unit": "%",
+      "min": 0.5,
+      "max": 100,
+      "soft_max": 30,
+      "step": 0.1
+    },
+    {
+      "id": "color",
+      "label": "Text",
+      "type": "color",
+      "default": "#ffffff",
+      "group": "Color"
+    },
+    {
+      "id": "accent",
+      "label": "Accent",
+      "type": "color",
+      "default": "#ff6b4a",
+      "group": "Color"
+    },
+    {
+      "id": "plate",
+      "label": "Plate",
+      "type": "color",
+      "default": "#12161cd9",
+      "description": "What is behind the text; fully transparent for none",
+      "group": "Color"
+    }
+  ]
+}

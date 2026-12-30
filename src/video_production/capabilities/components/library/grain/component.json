@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "kind": "effect",
+  "title": "Grain",
+  "description": "Moving film grain. Use a little to sit footage and graphics together, or more for an old look.",
+  "category": "Texture",
+  "params": [
+    {
+      "id": "amount",
+      "label": "Amount",
+      "type": "number",
+      "default": 35,
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "size",
+      "label": "Size",
+      "type": "number",
+      "default": 1,
+      "unit": "x",
+      "min": 0.2,
+      "max": 10,
+      "soft_max": 4,
+      "step": 0.05
+    },
+    {
+      "id": "rate",
+      "label": "New grain",
+      "type": "number",
+      "default": 24,
+      "description": "How often it changes; 0 holds it still",
+      "unit": "times/s",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "animatable": false
+    }
+  ]
+}

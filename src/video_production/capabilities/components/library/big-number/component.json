@@ -1,0 +1,146 @@
+{
+  "format": 1,
+  "kind": "generator",
+  "title": "Big number",
+  "description": "A number that counts from one value to another, with a line on what it is. Use it to land a figure.",
+  "category": "Titles",
+  "duration": 4,
+  "params": [
+    {
+      "id": "from",
+      "label": "From",
+      "type": "number",
+      "default": 0,
+      "animatable": false
+    },
+    {
+      "id": "to",
+      "label": "To",
+      "type": "number",
+      "default": 12400,
+      "animatable": false
+    },
+    {
+      "id": "prefix",
+      "label": "Before it",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "id": "suffix",
+      "label": "After it",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "id": "decimals",
+      "label": "Decimals",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "animatable": false
+    },
+    {
+      "id": "grouped",
+      "label": "Separate thousands",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "id": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "people reached in a week",
+      "multiline": true
+    },
+    {
+      "id": "font",
+      "label": "Font",
+      "type": "choice",
+      "default": "geist",
+      "choices": [
+        {
+          "value": "geist",
+          "label": "Geist"
+        },
+        {
+          "value": "mono",
+          "label": "Geist Mono"
+        },
+        {
+          "value": "humanist",
+          "label": "Humanist"
+        },
+        {
+          "value": "condensed",
+          "label": "Condensed"
+        },
+        {
+          "value": "book",
+          "label": "Book serif"
+        },
+        {
+          "value": "contrast",
+          "label": "High-contrast serif"
+        },
+        {
+          "value": "slab",
+          "label": "Slab serif"
+        }
+      ],
+      "group": "Type"
+    },
+    {
+      "id": "size",
+      "label": "Size",
+      "type": "number",
+      "default": 26,
+      "description": "The height of its letters' line, as a part of the canvas's height",
+      "group": "Type",
+      "unit": "%",
+      "min": 0.5,
+      "max": 100,
+      "soft_max": 60,
+      "step": 0.1
+    },
+    {
+      "id": "weight",
+      "label": "Weight",
+      "type": "number",
+      "default": 600,
+      "group": "Type",
+      "min": 100,
+      "max": 900,
+      "step": 10
+    },
+    {
+      "id": "color",
+      "label": "Number",
+      "type": "color",
+      "default": "#ffffff",
+      "group": "Color"
+    },
+    {
+      "id": "label_color",
+      "label": "Label",
+      "type": "color",
+      "default": "#ffffffb3",
+      "group": "Color"
+    },
+    {
+      "id": "count",
+      "label": "Counts for",
+      "type": "number",
+      "default": 1.6,
+      "unit": "s",
+      "min": 0,
+      "max": 20,
+      "soft_max": 3,
+      "step": 0.05,
+      "animatable": false,
+      "group": "Motion"
+    }
+  ]
+}

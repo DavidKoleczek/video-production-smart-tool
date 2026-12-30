@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "kind": "transition",
+  "title": "Wipe",
+  "description": "An edge moves across and uncovers the next picture. Use it to compare two pictures, or to go on in one direction.",
+  "category": "Plain",
+  "duration": 0.8,
+  "params": [
+    {
+      "id": "angle",
+      "label": "Angle",
+      "type": "number",
+      "default": 0,
+      "description": "Which way it moves: 0 is right, and 90 is down",
+      "unit": "degrees",
+      "min": -360,
+      "max": 360,
+      "soft_min": -180,
+      "soft_max": 180,
+      "step": 1
+    },
+    {
+      "id": "softness",
+      "label": "Softness",
+      "type": "number",
+      "default": 0,
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    }
+  ]
+}

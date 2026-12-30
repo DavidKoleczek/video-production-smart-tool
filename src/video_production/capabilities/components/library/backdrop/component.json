@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "kind": "generator",
+  "title": "Backdrop",
+  "description": "A quiet moving background of flat color fields. Use it behind titles, numbers, and charts.",
+  "category": "Shapes and backgrounds",
+  "duration": 8,
+  "params": [
+    {
+      "id": "style",
+      "label": "Style",
+      "type": "choice",
+      "default": "hills",
+      "choices": [
+        {
+          "value": "hills",
+          "label": "Hills"
+        },
+        {
+          "value": "discs",
+          "label": "Discs"
+        },
+        {
+          "value": "strips",
+          "label": "Strips"
+        }
+      ]
+    },
+    {
+      "id": "background",
+      "label": "Background",
+      "type": "color",
+      "default": "#1b2130",
+      "group": "Color"
+    },
+    {
+      "id": "first",
+      "label": "First field",
+      "type": "color",
+      "default": "#26304a",
+      "group": "Color"
+    },
+    {
+      "id": "second",
+      "label": "Second field",
+      "type": "color",
+      "default": "#33436b",
+      "group": "Color"
+    },
+    {
+      "id": "third",
+      "label": "Third field",
+      "type": "color",
+      "default": "#ff6b4a",
+      "group": "Color"
+    },
+    {
+      "id": "speed",
+      "label": "Speed",
+      "type": "number",
+      "default": 1,
+      "group": "Motion",
+      "unit": "x",
+      "min": 0,
+      "max": 10,
+      "soft_max": 3,
+      "step": 0.05,
+      "animatable": false
+    }
+  ]
+}

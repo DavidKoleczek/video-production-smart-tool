@@ -1,0 +1,3 @@
+src/video_production/capabilities/app/static/** linguist-generated
+# The app build has the text of this file in it, so other line endings would make another build.
+app/public/favicon.svg text eol=lf

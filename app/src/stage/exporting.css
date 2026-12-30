@@ -1,0 +1,8 @@
+#picture {
+  display: block;
+}
+
+/* Only an element that is laid out in the canvas can be drawn into it. */
+#picture > #canvas {
+  position: relative;
+}

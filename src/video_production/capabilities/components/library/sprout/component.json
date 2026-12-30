@@ -1,0 +1,84 @@
+{
+  "format": 1,
+  "kind": "generator",
+  "title": "Sprout",
+  "description": "A small character that walks, waves, or waits. Set its clip to 12 pictures a second for a hand-drawn feel.",
+  "category": "Animation",
+  "duration": 4,
+  "params": [
+    {
+      "id": "action",
+      "label": "Does",
+      "type": "choice",
+      "default": "walk",
+      "choices": [
+        {
+          "value": "walk",
+          "label": "Walk"
+        },
+        {
+          "value": "wave",
+          "label": "Wave"
+        },
+        {
+          "value": "wait",
+          "label": "Wait"
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "label": "Speed",
+      "type": "number",
+      "default": 1,
+      "unit": "x",
+      "min": 0.1,
+      "max": 5,
+      "soft_max": 2.5,
+      "step": 0.05,
+      "animatable": false
+    },
+    {
+      "id": "goes",
+      "label": "Goes",
+      "type": "choice",
+      "default": "nowhere",
+      "choices": [
+        {
+          "value": "nowhere",
+          "label": "Nowhere, on the spot"
+        },
+        {
+          "value": "right",
+          "label": "Across to the right"
+        },
+        {
+          "value": "left",
+          "label": "Across to the left"
+        }
+      ],
+      "description": "Where a walk takes it, which it does as fast as its steps"
+    },
+    {
+      "id": "color",
+      "label": "Body",
+      "type": "color",
+      "default": "#f4c95d",
+      "group": "Color"
+    },
+    {
+      "id": "accent",
+      "label": "Leaf",
+      "type": "color",
+      "default": "#5fae7b",
+      "group": "Color"
+    },
+    {
+      "id": "line",
+      "label": "Line",
+      "type": "color",
+      "default": "#2b2430",
+      "group": "Color"
+    }
+  ]
+}

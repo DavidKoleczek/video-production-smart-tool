@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "kind": "transition",
+  "title": "Iris",
+  "description": "A circle opens on the next picture. Use it to single something out, or for a storybook touch.",
+  "category": "Expressive",
+  "duration": 0.8,
+  "params": [
+    {
+      "id": "x",
+      "label": "Center, across",
+      "type": "number",
+      "default": 50,
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 0.5,
+      "group": "Point"
+    },
+    {
+      "id": "y",
+      "label": "Center, down",
+      "type": "number",
+      "default": 50,
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 0.5,
+      "group": "Point"
+    },
+    {
+      "id": "softness",
+      "label": "Softness",
+      "type": "number",
+      "default": 0,
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    }
+  ]
+}

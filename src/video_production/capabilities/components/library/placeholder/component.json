@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "kind": "generator",
+  "title": "Placeholder",
+  "description": "A shot that does not exist yet, with what will be in it. Use it to lay out a video before its footage is there.",
+  "category": "Planning",
+  "duration": 4,
+  "params": [
+    {
+      "id": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "Shot 1"
+    },
+    {
+      "id": "description",
+      "label": "Description",
+      "type": "text",
+      "default": "What we see, and how it is framed",
+      "multiline": true
+    },
+    {
+      "id": "background",
+      "label": "Background",
+      "type": "color",
+      "default": "#d9d6cf",
+      "group": "Color"
+    },
+    {
+      "id": "color",
+      "label": "Text",
+      "type": "color",
+      "default": "#12161c",
+      "group": "Color"
+    }
+  ]
+}

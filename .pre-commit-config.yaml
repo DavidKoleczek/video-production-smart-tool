@@ -1,3 +1,4 @@
+# `app build` is alone so that the files it writes are not reported for the checks beside it.
 repos:
   - repo: local
     hooks:
@@ -7,18 +8,23 @@ repos:
         language: system
         files: ^(uv\.lock|pyproject\.toml|uv\.toml)$
         pass_filenames: false
+        priority: 0
 
       - id: ruff-check
         name: ruff check
-        entry: uv run ruff check --fix --force-exclude --config pyproject.toml
+        entry: uv run ruff check --fix --config pyproject.toml .
         language: system
         types_or: [python, pyi]
+        pass_filenames: false
+        priority: 1
 
       - id: ruff-format
         name: ruff format
-        entry: uv run ruff format --force-exclude --config pyproject.toml
+        entry: uv run ruff format --config pyproject.toml .
         language: system
         types_or: [python, pyi, markdown]
+        pass_filenames: false
+        priority: 2
 
       - id: ty-check
         name: ty check
@@ -26,3 +32,73 @@ repos:
         language: system
         types_or: [python, pyi]
         pass_filenames: false
+        priority: 6
+
+      - id: app-types
+        name: app types
+        entry: uv run build-app.py types
+        language: system
+        files: ^(build-app\.py|src/video_production/(schemas\.py|capabilities/app/.*\.py)|app/src/connection/api\.gen\.ts)$
+        pass_filenames: false
+        priority: 3
+
+      - id: app-lint
+        name: app eslint
+        entry: uv run --no-project build-app.py lint
+        language: system
+        types_or: [ts, tsx, javascript]
+        files: ^app/
+        pass_filenames: false
+        priority: 4
+
+      - id: app-format
+        name: app prettier
+        entry: uv run --no-project build-app.py format
+        language: system
+        types_or: [ts, tsx, javascript, css, html, json, yaml, markdown]
+        files: ^app/
+        pass_filenames: false
+        priority: 5
+
+      - id: app-typecheck
+        name: app typecheck
+        entry: uv run --no-project build-app.py typecheck
+        language: system
+        types_or: [ts, tsx]
+        files: ^app/
+        pass_filenames: false
+        priority: 6
+
+      - id: app-test
+        name: app tests
+        entry: uv run --no-project build-app.py test
+        language: system
+        types_or: [ts, tsx]
+        files: ^app/
+        pass_filenames: false
+        priority: 6
+
+      - id: app-build
+        name: app build
+        entry: uv run --no-project build-app.py build
+        language: system
+        files: ^app/
+        pass_filenames: false
+        priority: 7
+
+      - id: windows-format
+        name: windows rustfmt
+        entry: uv run --no-project build-windows.py format
+        language: system
+        types: [rust]
+        files: ^windows/
+        pass_filenames: false
+        priority: 5
+
+      - id: windows-lint
+        name: windows clippy
+        entry: uv run --no-project build-windows.py lint
+        language: system
+        files: ^windows/
+        pass_filenames: false
+        priority: 6

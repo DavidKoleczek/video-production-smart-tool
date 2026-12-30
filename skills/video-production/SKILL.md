@@ -17,11 +17,13 @@ Creates and edits videos, including animations, movies, and GIFs.
 The tool installs from its repository, https://github.com/DavidKoleczek/video-production-smart-tool.
 
 ```bash
-# as a CLI
-uv tool install git+https://github.com/DavidKoleczek/video-production-smart-tool
+# as a CLI, with the agent providers for produce-video
+uv tool install "video-production[all] @ git+https://github.com/DavidKoleczek/video-production-smart-tool"
+# then download what it operates web pages, apps, and terminals with (Windows only so far)
+video-production setup
 
 # as a library, from another project
-uv add "video-production @ git+https://github.com/DavidKoleczek/video-production-smart-tool"
+uv add "video-production[all] @ git+https://github.com/DavidKoleczek/video-production-smart-tool"
 
 # once, without installing
 uvx --from git+https://github.com/DavidKoleczek/video-production-smart-tool video-production --help

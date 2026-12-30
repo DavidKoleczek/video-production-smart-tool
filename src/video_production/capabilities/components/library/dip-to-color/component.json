@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "kind": "transition",
+  "title": "Dip to color",
+  "description": "Down to a flat color and up again. Use black to close one part and open another, or white for a flash.",
+  "category": "Plain",
+  "duration": 1,
+  "params": [
+    {
+      "id": "color",
+      "label": "Color",
+      "type": "color",
+      "default": "#000000"
+    },
+    {
+      "id": "hold",
+      "label": "Holds",
+      "type": "number",
+      "default": 10,
+      "unit": "%",
+      "min": 0,
+      "max": 90,
+      "step": 1,
+      "description": "How much of it stays on the color"
+    }
+  ]
+}

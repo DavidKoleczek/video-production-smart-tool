@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "kind": "effect",
+  "title": "Letterbox",
+  "description": "Bars that give the picture another shape. Use it for a wide cinema frame, or animate it to open or close one.",
+  "category": "Picture",
+  "params": [
+    {
+      "id": "shape",
+      "label": "Shape",
+      "type": "choice",
+      "default": "2.39",
+      "choices": [
+        {
+          "value": "2.39",
+          "label": "2.39 to 1, wide cinema"
+        },
+        {
+          "value": "2.00",
+          "label": "2 to 1"
+        },
+        {
+          "value": "1.85",
+          "label": "1.85 to 1, cinema"
+        },
+        {
+          "value": "1.33",
+          "label": "4 to 3"
+        },
+        {
+          "value": "1.00",
+          "label": "Square"
+        },
+        {
+          "value": "0.56",
+          "label": "9 to 16, upright"
+        }
+      ]
+    },
+    {
+      "id": "amount",
+      "label": "Closed",
+      "type": "number",
+      "default": 100,
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "description": "How far the bars have come in"
+    },
+    {
+      "id": "color",
+      "label": "Color",
+      "type": "color",
+      "default": "#000000"
+    }
+  ]
+}

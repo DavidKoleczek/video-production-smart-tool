@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "kind": "effect",
+  "medium": "sound",
+  "title": "Limiter",
+  "description": "Holds the loudest moments down so none goes past a ceiling. Use it on a track where several sounds fall together.",
+  "category": "Sound",
+  "params": [
+    {
+      "id": "ceiling",
+      "label": "Ceiling",
+      "type": "number",
+      "default": -1,
+      "unit": "dB",
+      "min": -40,
+      "max": 0,
+      "soft_min": -12,
+      "step": 0.1
+    },
+    {
+      "id": "release",
+      "label": "Release",
+      "type": "number",
+      "default": 80,
+      "description": "How long it takes to let go",
+      "unit": "ms",
+      "min": 1,
+      "max": 5000,
+      "soft_max": 500,
+      "step": 1
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "kind": "transition",
+  "title": "Ink",
+  "description": "Drops of ink spread until the next picture has the page. Use it for something handmade, or a turn in a story.",
+  "category": "Expressive",
+  "duration": 1.1,
+  "params": [
+    {
+      "id": "drops",
+      "label": "Drops",
+      "type": "number",
+      "default": 9,
+      "min": 1,
+      "max": 60,
+      "soft_max": 24,
+      "step": 1,
+      "animatable": false
+    },
+    {
+      "id": "rough",
+      "label": "Rough edges",
+      "type": "number",
+      "default": 45,
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "animatable": false
+    },
+    {
+      "id": "color",
+      "label": "Ink",
+      "type": "color",
+      "default": "#12161c"
+    }
+  ]
+}

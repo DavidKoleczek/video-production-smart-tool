@@ -1,0 +1,111 @@
+{
+  "format": 1,
+  "kind": "generator",
+  "title": "Shape",
+  "description": "A rectangle, ellipse, line, or arrow that can draw itself on. Use it to frame, underline, or point at something.",
+  "category": "Shapes and backgrounds",
+  "duration": 4,
+  "params": [
+    {
+      "id": "shape",
+      "label": "Shape",
+      "type": "choice",
+      "default": "rectangle",
+      "choices": [
+        {
+          "value": "rectangle",
+          "label": "Rectangle"
+        },
+        {
+          "value": "ellipse",
+          "label": "Ellipse"
+        },
+        {
+          "value": "line",
+          "label": "Line"
+        },
+        {
+          "value": "arrow",
+          "label": "Arrow"
+        }
+      ]
+    },
+    {
+      "id": "width",
+      "label": "Width",
+      "type": "number",
+      "default": 40,
+      "unit": "%",
+      "min": 0,
+      "max": 400,
+      "step": 0.1,
+      "description": "As a part of the canvas's width",
+      "group": "Size",
+      "soft_max": 100
+    },
+    {
+      "id": "height",
+      "label": "Height",
+      "type": "number",
+      "default": 40,
+      "unit": "%",
+      "min": -400,
+      "max": 400,
+      "step": 0.1,
+      "description": "As a part of the canvas's height; a line or an arrow rises by it",
+      "group": "Size",
+      "soft_min": 0,
+      "soft_max": 100
+    },
+    {
+      "id": "radius",
+      "label": "Corners",
+      "type": "number",
+      "default": 0,
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "description": "How round they are",
+      "group": "Size"
+    },
+    {
+      "id": "fill",
+      "label": "Fill",
+      "type": "color",
+      "default": "#ff6b4a00",
+      "group": "Color"
+    },
+    {
+      "id": "stroke",
+      "label": "Stroke",
+      "type": "color",
+      "default": "#ffffff",
+      "group": "Color"
+    },
+    {
+      "id": "stroke_width",
+      "label": "Stroke width",
+      "type": "number",
+      "default": 0.8,
+      "group": "Color",
+      "unit": "%",
+      "min": 0,
+      "max": 50,
+      "soft_max": 5,
+      "step": 0.05
+    },
+    {
+      "id": "draw",
+      "label": "Drawn",
+      "type": "number",
+      "default": 100,
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "description": "How much of it is drawn; animate it to draw the shape on",
+      "group": "Motion"
+    }
+  ]
+}

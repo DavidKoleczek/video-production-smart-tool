@@ -1,0 +1,1 @@
+- Name this chat once, when you start, in two to five words with `video-production rename-chat --name "<name>"`, so the user can find it again. No need to tell them.

@@ -1,9 +1,16 @@
 reference/
 plans/
+site/
 temp/
 .env
 notes/
-.video-production/
+.video-production/*
+!.video-production/.gitignore
+!.video-production/promo-video-1/
+.video-production/promo-video-1/.agents/
+.video-production/promo-video-1/assets/**/*.mp4
+.video-production/promo-video-1/assets/**/*.wav
+.image-design/
 
 # From https://github.com/github/gitignore/blob/main/Python.gitignore
 # Byte-compiled / optimized / DLL files
@@ -38,6 +45,8 @@ MANIFEST
 #   Usually these files are written by a python script from a template
 #   before PyInstaller builds the exe, so as to inject date/other infos into it.
 *.manifest
+# The Windows app's manifest is written by hand.
+!windows/app.manifest
 *.spec
 
 # Installer logs

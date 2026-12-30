@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "kind": "transition",
+  "title": "Zoom",
+  "description": "Through this picture into the next. Use it to go into a detail, or out to what is around it.",
+  "category": "Moving",
+  "duration": 0.7,
+  "params": [
+    {
+      "id": "way",
+      "label": "Way",
+      "type": "choice",
+      "default": "in",
+      "choices": [
+        {
+          "value": "in",
+          "label": "In"
+        },
+        {
+          "value": "out",
+          "label": "Out"
+        }
+      ]
+    },
+    {
+      "id": "x",
+      "label": "Toward, across",
+      "type": "number",
+      "default": 50,
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 0.5,
+      "group": "Point"
+    },
+    {
+      "id": "y",
+      "label": "Toward, down",
+      "type": "number",
+      "default": 50,
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 0.5,
+      "group": "Point"
+    }
+  ]
+}

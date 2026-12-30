@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "kind": "transition",
+  "title": "Preview to markup",
+  "description": "Select the next shot in the editor and enlarge its preview into the markup window.",
+  "category": "Product demo",
+  "entry": "index.js",
+  "duration": 0.7,
+  "params": []
+}

@@ -1,0 +1,83 @@
+@import "@fontsource-variable/geist/wght.css";
+@import "@fontsource-variable/geist-mono/wght.css";
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  /* The page that frames it shows around the picture. */
+  background: transparent;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+}
+
+#canvas {
+  right: auto;
+  bottom: auto;
+  overflow: hidden;
+  isolation: isolate;
+  transform-origin: 0 0;
+  /* Letters keep their distances at every scale, so text does not shiver as it grows. */
+  text-rendering: geometricPrecision;
+}
+
+/* Blends with the tracks under it as a whole, and its own clips only with each other. */
+.track {
+  isolation: isolate;
+}
+
+.over {
+  z-index: 1;
+}
+
+.over ~ .over {
+  z-index: 2;
+}
+
+.hidden,
+.gone {
+  visibility: hidden;
+  /* For what a component made visible itself, which its parents being hidden does not hide. */
+  clip-path: inset(100%);
+}
+
+/* A nested sequence is cut off at its own canvas, wherever its clip puts that. */
+.nested {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.media {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+
+.placeholder {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 1em;
+  background: #2a3038;
+  color: #eef2f6;
+  font:
+    500 var(--size) "Geist Variable",
+    system-ui,
+    sans-serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.placeholder small {
+  max-width: 40em;
+  color: #a1abb6;
+  font-size: 0.6em;
+  font-weight: 400;
+}

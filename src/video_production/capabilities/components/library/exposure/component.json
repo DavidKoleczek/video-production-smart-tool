@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "kind": "generator",
+  "title": "Exposure sheet",
+  "description": "Drawings shown one after another, each held for as many frames as you say. Use it for hand-drawn or cel animation.",
+  "category": "Animation",
+  "duration": 4,
+  "params": [
+    {
+      "id": "drawings",
+      "label": "Drawings",
+      "type": "json",
+      "default": [],
+      "description": "A list of `{\"asset\", \"hold\"}`: a picture of the video, and for how many frames it is up"
+    },
+    {
+      "id": "hold",
+      "label": "Hold",
+      "type": "number",
+      "default": 2,
+      "description": "For drawings that do not say; 2 is on twos",
+      "unit": "frames",
+      "min": 1,
+      "max": 240,
+      "soft_max": 12,
+      "step": 1,
+      "animatable": false
+    },
+    {
+      "id": "ends",
+      "label": "At the end",
+      "type": "choice",
+      "default": "loop",
+      "choices": [
+        {
+          "value": "loop",
+          "label": "Starts over"
+        },
+        {
+          "value": "hold",
+          "label": "Holds the last one"
+        },
+        {
+          "value": "swing",
+          "label": "Goes back and forth"
+        }
+      ]
+    }
+  ]
+}

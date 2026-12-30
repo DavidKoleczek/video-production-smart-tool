@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "kind": "effect",
+  "medium": "sound",
+  "title": "Low pass",
+  "description": "Takes out what is high. Use it for sound from behind a wall or under water, or to soften hiss.",
+  "category": "Sound",
+  "params": [
+    {
+      "id": "frequency",
+      "label": "Above",
+      "type": "number",
+      "default": 8000,
+      "unit": "Hz",
+      "min": 10,
+      "max": 20000,
+      "soft_min": 200,
+      "step": 1
+    },
+    {
+      "id": "resonance",
+      "label": "Resonance",
+      "type": "number",
+      "default": 0,
+      "description": "How much it lifts what is just below",
+      "unit": "dB",
+      "min": -20,
+      "max": 30,
+      "soft_max": 12,
+      "step": 0.1
+    }
+  ]
+}

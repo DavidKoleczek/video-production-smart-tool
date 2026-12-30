@@ -1,0 +1,94 @@
+{
+  "format": 1,
+  "kind": "generator",
+  "title": "Particles",
+  "description": "Dust, snow, embers, or confetti drifting over the picture. Use it for air and depth, or to celebrate.",
+  "category": "Motion graphics",
+  "duration": 6,
+  "params": [
+    {
+      "id": "style",
+      "label": "Style",
+      "type": "choice",
+      "default": "dust",
+      "choices": [
+        {
+          "value": "dust",
+          "label": "Dust"
+        },
+        {
+          "value": "snow",
+          "label": "Snow"
+        },
+        {
+          "value": "embers",
+          "label": "Embers"
+        },
+        {
+          "value": "confetti",
+          "label": "Confetti"
+        }
+      ]
+    },
+    {
+      "id": "amount",
+      "label": "Amount",
+      "type": "number",
+      "default": 80,
+      "min": 0,
+      "max": 3000,
+      "soft_max": 400,
+      "step": 1,
+      "animatable": false
+    },
+    {
+      "id": "size",
+      "label": "Size",
+      "type": "number",
+      "default": 1,
+      "unit": "x",
+      "min": 0.05,
+      "max": 20,
+      "soft_max": 4,
+      "step": 0.05
+    },
+    {
+      "id": "speed",
+      "label": "Speed",
+      "type": "number",
+      "default": 1,
+      "unit": "x",
+      "min": 0,
+      "max": 20,
+      "soft_max": 4,
+      "step": 0.05,
+      "animatable": false
+    },
+    {
+      "id": "wind",
+      "label": "Wind",
+      "type": "number",
+      "default": 0,
+      "description": "How far it blows to the right; below 0 to the left",
+      "min": -5,
+      "max": 5,
+      "step": 0.05,
+      "animatable": false
+    },
+    {
+      "id": "color",
+      "label": "Color",
+      "type": "color",
+      "default": "#ffffff",
+      "group": "Color"
+    },
+    {
+      "id": "accent",
+      "label": "Second color",
+      "type": "color",
+      "default": "#ff6b4a",
+      "description": "Mixed in among embers and confetti",
+      "group": "Color"
+    }
+  ]
+}

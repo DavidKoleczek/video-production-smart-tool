@@ -1,0 +1,77 @@
+{
+  "format": 1,
+  "kind": "effect",
+  "title": "Push in",
+  "description": "A slow move closer over the whole clip. Use it to give life to a still, or weight to a shot that holds.",
+  "category": "Camera",
+  "params": [
+    {
+      "id": "from",
+      "label": "Starts at",
+      "type": "number",
+      "default": 100,
+      "unit": "%",
+      "min": 10,
+      "max": 1000,
+      "step": 0.5,
+      "soft_min": 100,
+      "soft_max": 150,
+      "animatable": false
+    },
+    {
+      "id": "to",
+      "label": "Ends at",
+      "type": "number",
+      "default": 110,
+      "unit": "%",
+      "min": 10,
+      "max": 1000,
+      "step": 0.5,
+      "soft_min": 100,
+      "soft_max": 150,
+      "animatable": false
+    },
+    {
+      "id": "x",
+      "label": "Toward, across",
+      "type": "number",
+      "default": 50,
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 0.5,
+      "group": "Point"
+    },
+    {
+      "id": "y",
+      "label": "Toward, down",
+      "type": "number",
+      "default": 50,
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 0.5,
+      "group": "Point"
+    },
+    {
+      "id": "ease",
+      "label": "Speed",
+      "type": "choice",
+      "default": "even",
+      "choices": [
+        {
+          "value": "even",
+          "label": "Even"
+        },
+        {
+          "value": "settle",
+          "label": "Slows to a stop"
+        },
+        {
+          "value": "in-out",
+          "label": "Starts and stops gently"
+        }
+      ]
+    }
+  ]
+}

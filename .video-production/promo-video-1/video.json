@@ -1,0 +1,427 @@
+{
+  "format": 1,
+  "title": "promo-video-1",
+  "canvas": {"width": 1920, "height": 1080, "background": "#e7ecf1"},
+  "fps": 60,
+  "sequences": {
+    "main": {
+      "tracks": [
+        {"id": "video-1", "kind": "visual", "name": "Video"},
+        {"id": "overlay", "kind": "visual", "name": "Overlay"},
+        {"id": "voice", "kind": "audio", "name": "Voice"},
+        {"id": "music", "kind": "audio", "name": "Music"},
+        {"id": "effects", "kind": "audio", "name": "Effects"}
+      ],
+      "clips": {
+        "filmstrip": {
+          "track": "video-1",
+          "start": 0,
+          "duration": 3.5,
+          "content": {"type": "generated", "component": "local/filmstrip", "params": {"closing": false}},
+          "name": "Video Production",
+          "note": "Run the reel out after Earthrise and land the wordmark on the beat change."
+        },
+        "chat": {
+          "track": "video-1",
+          "start": 3.5,
+          "duration": 3.5,
+          "content": {"type": "media", "asset": "assets/nasa/08-gemini-8-agena-target.mp4", "source_in": 0.5, "speed": 0.6},
+          "name": "Direct your agent",
+          "sound": {"muted": true},
+          "effects": [
+            {
+              "id": "workspace",
+              "component": "local/editor-demo",
+              "params": {
+                "view": "chat",
+                "heading": "Direct your agent",
+                "message": "Label the Agena target in Gemini 8 and the falling ring in Apollo 4."
+              }
+            }
+          ],
+          "note": "Let the viewer read the request before the label appears."
+        },
+        "agena": {
+          "track": "video-1",
+          "start": 7,
+          "duration": 3,
+          "content": {"type": "media", "asset": "assets/nasa/08-gemini-8-agena-target.mp4", "source_in": 2.6, "speed": 0.6},
+          "name": "Agena callout",
+          "sound": {"muted": true},
+          "effects": [
+            {
+              "id": "workspace",
+              "component": "local/editor-demo",
+              "params": {
+                "view": "label",
+                "heading": "Direct your agent",
+                "message": "Label the Agena target in Gemini 8 and the falling ring in Apollo 4.",
+                "title": "Agena target",
+                "detail": "First orbital docking, Mar 1966"
+              }
+            }
+          ],
+          "note": "Continue Gemini 8 through the change from chat to the labeled shot."
+        },
+        "staging": {
+          "track": "video-1",
+          "start": 10,
+          "duration": 4,
+          "content": {"type": "media", "asset": "assets/nasa/09-apollo-4-interstage-ring.mp4", "source_in": 7.3, "speed": 0.56},
+          "name": "Apollo 4 staging",
+          "sound": {"muted": true},
+          "effects": [
+            {
+              "id": "workspace",
+              "component": "local/editor-demo",
+              "params": {
+                "view": "stage",
+                "heading": "Direct your agent",
+                "message": "Label the Agena target in Gemini 8 and the falling ring in Apollo 4.",
+                "title": "Interstage ring",
+                "detail": "Apollo 4, Nov 1967"
+              }
+            }
+          ],
+          "note": "Hold the timeline on the falling ring before the pointer selects the next shot."
+        },
+        "site-two": {
+          "track": "video-1",
+          "start": 14,
+          "duration": 0.75,
+          "content": {"type": "media", "asset": "assets/nasa/13-apollo-10-tracking-map.mp4", "source_in": 11.25},
+          "name": "Find Site 2",
+          "sound": {"muted": true},
+          "effects": [
+            {
+              "id": "workspace",
+              "component": "local/editor-demo",
+              "params": {
+                "view": "mark",
+                "heading": "Mark up a frame",
+                "title": "Center on Site 2",
+                "detail": "Transition to craters",
+                "message": "Stay centered on Site 2, then make a cool transition to the craters clip."
+              }
+            }
+          ],
+          "note": "Stop the tracking map where Site 2 and the lunar module are both visible."
+        },
+        "hold": {
+          "track": "video-1",
+          "start": 14.75,
+          "duration": 5.25,
+          "content": {
+            "type": "media",
+            "asset": "assets/nasa/13-apollo-10-tracking-map.mp4",
+            "source_in": 12,
+            "speed": 0.1,
+            "step": 0.1
+          },
+          "name": "Mark the frame",
+          "sound": {"muted": true},
+          "effects": [
+            {
+              "id": "workspace",
+              "component": "local/editor-demo",
+              "params": {
+                "view": "mark",
+                "heading": "Mark up a frame",
+                "title": "Center on Site 2",
+                "detail": "Transition to craters",
+                "message": "Stay centered on Site 2, then make a cool transition to the craters clip."
+              },
+              "source_in": 0.75
+            }
+          ],
+          "note": "Keep the same frame under the two marks and send them with the transition request."
+        },
+        "before": {
+          "track": "video-1",
+          "start": 20,
+          "duration": 1.25,
+          "content": {
+            "type": "media",
+            "asset": "assets/nasa/14-apollo-10-command-module.mp4",
+            "source_in": 10.8,
+            "speed": 0.1,
+            "step": 0.1
+          },
+          "name": "Previous cut",
+          "sound": {"muted": true},
+          "effects": [
+            {
+              "id": "workspace",
+              "component": "local/editor-demo",
+              "params": {"view": "before", "heading": "Compare cuts"}
+            }
+          ],
+          "note": "Show the command module at the comparison point in v4."
+        },
+        "after": {
+          "track": "video-1",
+          "start": 21.25,
+          "duration": 2.75,
+          "content": {"type": "media", "asset": "assets/nasa/15-apollo-10-lunar-terrain.mp4", "source_in": 15, "speed": 0.44},
+          "name": "Added crater shot",
+          "sound": {"muted": true},
+          "effects": [
+            {
+              "id": "workspace",
+              "component": "local/editor-demo",
+              "params": {"view": "after", "heading": "Compare cuts"},
+              "source_in": 1.25
+            }
+          ],
+          "note": "Open the wipe from the exact spot circled in the request and show the new crater shot."
+        },
+        "rehearsal": {
+          "track": "video-1",
+          "start": 24,
+          "duration": 2.5,
+          "content": {"type": "media", "asset": "assets/nasa/14-apollo-10-command-module.mp4", "source_in": 12.5},
+          "name": "Apollo 10 plan",
+          "sound": {"muted": true},
+          "effects": [
+            {
+              "id": "workspace",
+              "component": "local/editor-demo",
+              "params": {
+                "view": "plan",
+                "heading": "Edit from the plan",
+                "title": "Apollo 10",
+                "detail": "Lunar orbit rehearsal, May 1969"
+              }
+            }
+          ],
+          "note": "Connect the plan's filmstrip with the preview of the command module."
+        },
+        "earthrise": {
+          "track": "video-1",
+          "start": 26.5,
+          "duration": 4,
+          "content": {"type": "media", "asset": "assets/nasa/16-apollo-10-earthrise.mp4", "source_in": 20},
+          "name": "Position the closing title",
+          "sound": {"muted": true},
+          "effects": [
+            {
+              "id": "workspace",
+              "component": "local/editor-demo",
+              "params": {
+                "view": "title",
+                "heading": "Make adjustments",
+                "title": "July 20, 1969",
+                "detail": "Apollo 11 landed in the Sea of Tranquility"
+              }
+            }
+          ],
+          "note": "Move the title clear of Earth and let the finished frame take over."
+        },
+        "repository": {
+          "track": "video-1",
+          "start": 30.5,
+          "duration": 3.5,
+          "content": {"type": "generated", "component": "local/filmstrip", "params": {"closing": true}},
+          "name": "Repository and credits",
+          "note": "Hold the repository address and NASA credit through the final chord."
+        },
+        "orbit": {
+          "track": "music",
+          "start": 0,
+          "duration": 13.7,
+          "content": {"type": "media", "asset": "assets/Orbit.wav"},
+          "note": "The full wordmark lands on the first downbeat at 2 seconds."
+        },
+        "orbit-reprise": {
+          "track": "music",
+          "start": 13.7,
+          "duration": 20.3,
+          "content": {"type": "media", "asset": "assets/Orbit.wav", "source_in": 9.7},
+          "sound": {"fade_out": 0.25},
+          "note": "Repeat two bars in the quiet pickup and land the final chord at 30.5 seconds."
+        }
+      },
+      "transitions": {
+        "select-map": {
+          "left": "staging",
+          "right": "site-two",
+          "align": "start",
+          "duration": 0.7,
+          "component": "local/preview-to-markup"
+        }
+      },
+      "markers": {
+        "intro": {"start": 0, "duration": 3.5, "label": "Intro"},
+        "ask": {"start": 3.5, "duration": 3.5, "label": "Direct your agent"},
+        "labels": {"start": 7, "duration": 7, "label": "See both edits"},
+        "markup": {"start": 14, "duration": 6, "label": "Mark up a frame"},
+        "compare": {"start": 20, "duration": 4, "label": "Compare cuts"},
+        "plan": {"start": 24, "duration": 2.5, "label": "Edit from the plan"},
+        "title": {"start": 26.5, "duration": 4, "label": "Make adjustments"},
+        "outro": {"start": 30.5, "duration": 3.5, "label": "Outro"},
+        "marker": {"start": 7.05},
+        "marker-2": {"start": 0.95}
+      }
+    }
+  },
+  "meta": {
+    "plan": {
+      "sections": [
+        {
+          "id": "intro",
+          "title": "Intro",
+          "duration": 3.5,
+          "summary": "Introduce Video Production with a strip of NASA film.",
+          "onScreenText": [{"id": "brand", "at": "0:02", "text": "Video Production"}],
+          "bullets": "- Run the film left through the guides, ending on Earthrise.\n- As the tail clears the screen, bring up the full name on the beat at 0:02.",
+          "markerId": "intro",
+          "assets": [
+            {
+              "id": "orbit",
+              "description": "Original instrumental score for the full promo.",
+              "asset": "assets/Orbit.wav"
+            }
+          ]
+        },
+        {
+          "id": "ask",
+          "title": "Direct your agent",
+          "duration": 3.5,
+          "summary": "Ask the agent for two labels in Before the Landing.",
+          "onScreenText": [
+            {"id": "direction", "text": "Direct your agent"},
+            {"id": "prompt", "text": "Label the Agena target in Gemini 8 and the falling ring in Apollo 4."}
+          ],
+          "bullets": "- Attach Gemini 8 and Apollo 4 in chat.\n- Type the request and send it.",
+          "markerId": "ask",
+          "assets": [
+            {
+              "id": "chat",
+              "description": "Gemini 8 approaches Agena.",
+              "asset": "assets/nasa/08-gemini-8-agena-target.mp4"
+            }
+          ]
+        },
+        {
+          "id": "labels",
+          "title": "See both edits",
+          "duration": 7,
+          "summary": "Keep the request and the two results beside the preview.",
+          "bullets": "- Show the sent message and the Agena callout in the same window.\n- Select the second result to see the label follow the falling ring.\n- Hold the timeline with both callouts visible, then select the Apollo 10 map.",
+          "transitionOut": "Enlarge the map from the editor preview into the markup view.",
+          "onScreenText": [{"id": "target", "text": "Agena target"}, {"id": "ring", "at": "0:03", "text": "Interstage ring"}],
+          "markerId": "labels",
+          "assets": [
+            {
+              "id": "agena",
+              "description": "Continue the approach through the label reveal.",
+              "asset": "assets/nasa/08-gemini-8-agena-target.mp4"
+            },
+            {
+              "id": "staging",
+              "description": "Apollo 4 interstage separation.",
+              "asset": "assets/nasa/09-apollo-4-interstage-ring.mp4"
+            }
+          ]
+        },
+        {
+          "id": "markup",
+          "title": "Mark up a frame",
+          "duration": 6,
+          "transitionIn": "Follow the selected map into the markup view.",
+          "summary": "Direct the transition from Site 2 to the lunar craters.",
+          "onScreenText": [
+            {"id": "heading", "text": "Mark up a frame"},
+            {"id": "hold", "text": "Center on Site 2"},
+            {"id": "cut", "text": "Transition to craters"},
+            {
+              "id": "message",
+              "at": "0:03",
+              "text": "Stay centered on Site 2, then make a cool transition to the craters clip."
+            }
+          ],
+          "bullets": "- Circle Site 2 on the Apollo 10 tracking map and point to the lunar module.\n- Attach the marked frame in chat and send the transition request.",
+          "markerId": "markup",
+          "assets": [
+            {
+              "id": "hold",
+              "description": "Apollo 10 tracking plot, paused at 0:12.",
+              "asset": "assets/nasa/13-apollo-10-tracking-map.mp4"
+            }
+          ]
+        },
+        {
+          "id": "compare",
+          "title": "Compare cuts",
+          "duration": 4,
+          "summary": "Compare the original shot with the new transition.",
+          "onScreenText": [{"id": "compare", "text": "Compare cuts"}],
+          "bullets": "- Switch from the command module in v4 to Site 2 in Current.\n- Open a circular wipe from Site 2 onto the craters and show the timeline changes.",
+          "markerId": "compare",
+          "assets": [
+            {
+              "id": "before",
+              "description": "Original command module shot.",
+              "asset": "assets/nasa/14-apollo-10-command-module.mp4"
+            },
+            {"id": "map", "description": "Site 2 at the center of the wipe.", "asset": "assets/frames/site-two.jpg"},
+            {
+              "id": "after",
+              "description": "Low pass over lunar craters.",
+              "asset": "assets/nasa/15-apollo-10-lunar-terrain.mp4"
+            }
+          ]
+        },
+        {
+          "id": "plan",
+          "title": "Edit from the plan",
+          "duration": 2.5,
+          "summary": "Work in Plan view with the Apollo 10 preview alongside.",
+          "onScreenText": [{"id": "plan", "text": "Edit from the plan"}],
+          "bullets": "- Follow the filmstrip to the command module preview.",
+          "markerId": "plan",
+          "assets": [
+            {
+              "id": "rehearsal",
+              "description": "Apollo 10 command module over the Moon.",
+              "asset": "assets/nasa/14-apollo-10-command-module.mp4"
+            }
+          ]
+        },
+        {
+          "id": "title",
+          "title": "Make adjustments",
+          "duration": 4,
+          "summary": "Position the closing date in the sky above Earth.",
+          "onScreenText": [
+            {"id": "title", "text": "Make adjustments"},
+            {"id": "date", "text": "July 20, 1969"},
+            {"id": "landing", "text": "Apollo 11 landed in the Sea of Tranquility"}
+          ],
+          "bullets": "- Show the selected title, its controls and the timeline.\n- Move the title into place and fill the screen with Earthrise.",
+          "markerId": "title",
+          "assets": [
+            {
+              "id": "earthrise",
+              "description": "Earthrise filmed from Apollo 10.",
+              "asset": "assets/nasa/16-apollo-10-earthrise.mp4"
+            }
+          ]
+        },
+        {
+          "id": "outro",
+          "title": "Outro",
+          "duration": 3.5,
+          "summary": "Close on the product and where to find it.",
+          "onScreenText": [
+            {"id": "name", "text": "Video Production"},
+            {"id": "repo", "text": "github.com/DavidKoleczek/video-production-smart-tool"},
+            {"id": "credit", "text": "Archival footage courtesy of NASA"}
+          ],
+          "bullets": "- Land the wordmark on the final chord and hold the repository address and footage credit.",
+          "markerId": "outro"
+        }
+      ]
+    }
+  }
+}

@@ -4,12 +4,26 @@ version = "0.1.0"
 description = "Creates and edits videos, including animations, movies, and GIFs"
 readme = "README.md"
 license = "MIT"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "THIRD-PARTY-NOTICES.txt"]
 requires-python = ">=3.13"
 dependencies = [
+    "anyio>=4.16.0,<5.0.0",
+    # From the archive of a release, since neither is on PyPI and uv cannot clone a repository with SHA-256 objects.
+    "audio-production @ https://github.com/DavidKoleczek/audio-production-smart-tool/archive/refs/tags/v0.4.0.zip",
+    "fastapi>=0.162.2,<0.169.0",
+    "filelock>=4.6.1,<5.0.0",
+    # What records. A tool with no build of it for where it is installed says so when asked to record.
+    "gstreamer-plugins>=1.28.10,<2.0.0 ; sys_platform == 'win32' and platform_machine == 'AMD64' and python_version < '3.14'",
+    "gstreamer-python>=1.28.10,<2.0.0 ; sys_platform == 'win32' and platform_machine == 'AMD64' and python_version < '3.14'",
+    "image-design[openai] @ https://github.com/DavidKoleczek/image-design-smart-tool/archive/refs/tags/v0.7.0.zip",
+    "imageio-ffmpeg>=0.8.2,<0.9.0",
+    "pillow>=13.0.0,<14.0.0",
     "pydantic>=2.13,<3.0",
     "pyyaml>=6.0.3,<7.0.0",
+    "send2trash>=2.2.0,<3.0.0",
+    "starlette>=1.10.0,<2.0.0",
     "typer>=0.29.1,<1.0.0",
+    "uvicorn>=0.54.0,<0.59.0",
 ]
 
 [project.urls]
@@ -17,6 +31,12 @@ Repository = "https://github.com/DavidKoleczek/video-production-smart-tool"
 
 [project.scripts]
 video-production = "video_production.cli:main"
+
+[project.optional-dependencies]
+# Exact, since what their events hold changes from one version to the next, and audio-production needs these versions.
+codex = ["openai-codex==0.180.0"]
+claude = ["claude-agent-sdk==0.2.205"]
+all = ["video-production[codex,claude]"]
 
 [build-system]
 requires = ["uv_build>=0.13.9,<0.14.0"]
@@ -29,9 +49,13 @@ module-name = "video_production"
 add-bounds = "major"
 default-groups = "all"
 exclude-newer = "5 days"
+# OpenAI and Anthropic ship support for their new models in these on the day the models come out.
+exclude-newer-package = { claude-agent-sdk = false, openai-codex = false, openai-codex-cli-bin = false }
 
 [dependency-groups]
+# Every agent provider, so `uv run` type checks and tests each implementation without asking for extras.
 dev = [
+    "video-production[all]",
     "pytest>=9.1",
     "pytest-asyncio>=1.4",
     "pytest-xdist>=3.8",
@@ -88,6 +112,14 @@ testpaths = ["tests"]
 # The tests import their helpers by name, and importlib mode leaves tests/ off the path otherwise.
 pythonpath = ["tests"]
 # In parallel. More workers than the most here are no faster, since each takes a while to start.
-# A slow test gets a marker registered here, and that marker goes in a `-m "not (...)"`, so it runs only when named.
-addopts = "--import-mode=importlib -n auto --maxprocesses 8"
-markers = []
+# A slow test gets a marker registered here, and that marker goes in `-m "not (...)"`, so it runs only when named.
+addopts = '--import-mode=importlib -n auto --maxprocesses 8 -m "not (detach or export or ffmpeg or hotkey or record or serve or tools)"'
+markers = [
+    "detach: runs a request in a process of its own, with an agent that only waits. Run after changing capabilities/produce_video/background.py, or detach.py or launch.py in shared/runs.",
+    "export: exports small videos and draws frames of one with a hidden browser, on Windows. Run after changing capabilities/exporting or viewing, shared/drawing.py, app/export.html, or app/src/stage.",
+    "ffmpeg: makes media files and reads them with ffmpeg. Run after changing shared/ffmpeg.py, or capabilities/assets/assets.py or pictures.py.",
+    "hotkey: takes a key that no keyboard has as a hotkey, and presses it, on Windows. Run after changing capabilities/app/windows_hotkey.py.",
+    "record: opens a small window that cannot be seen and records it, on Windows. Run after changing capabilities/recording.",
+    "serve: starts the app from the command line. Run after changing `app` in cli.py, or capabilities/app/server.py or app_server.py.",
+    "tools: downloads the programs of capabilities/tools and runs each without showing anything, on Windows. Run after changing that folder, or capabilities/recording/terminal.py, web.py, or a script beside it, or shared/devtools.py.",
+]

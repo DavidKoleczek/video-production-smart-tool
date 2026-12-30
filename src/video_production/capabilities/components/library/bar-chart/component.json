@@ -1,0 +1,144 @@
+{
+  "format": 1,
+  "kind": "generator",
+  "title": "Bar chart",
+  "description": "Bars that grow in, one after another, with one that stands out. Use it to compare a few amounts.",
+  "category": "Motion graphics",
+  "duration": 6,
+  "params": [
+    {
+      "id": "data",
+      "label": "Data",
+      "type": "json",
+      "default": [
+        {
+          "label": "Mon",
+          "value": 32
+        },
+        {
+          "label": "Tue",
+          "value": 48
+        },
+        {
+          "label": "Wed",
+          "value": 41
+        },
+        {
+          "label": "Thu",
+          "value": 76
+        },
+        {
+          "label": "Fri",
+          "value": 58
+        }
+      ],
+      "description": "A list of `{\"label\", \"value\"}`"
+    },
+    {
+      "id": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Visits this week"
+    },
+    {
+      "id": "highlight",
+      "label": "Stands out",
+      "type": "text",
+      "default": "Thu",
+      "description": "The label of the bar that gets the accent color"
+    },
+    {
+      "id": "layout",
+      "label": "Bars",
+      "type": "choice",
+      "default": "columns",
+      "choices": [
+        {
+          "value": "columns",
+          "label": "Upright"
+        },
+        {
+          "value": "rows",
+          "label": "Across"
+        }
+      ]
+    },
+    {
+      "id": "suffix",
+      "label": "After each value",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "id": "font",
+      "label": "Font",
+      "type": "choice",
+      "default": "geist",
+      "choices": [
+        {
+          "value": "geist",
+          "label": "Geist"
+        },
+        {
+          "value": "mono",
+          "label": "Geist Mono"
+        },
+        {
+          "value": "humanist",
+          "label": "Humanist"
+        },
+        {
+          "value": "condensed",
+          "label": "Condensed"
+        },
+        {
+          "value": "book",
+          "label": "Book serif"
+        },
+        {
+          "value": "contrast",
+          "label": "High-contrast serif"
+        },
+        {
+          "value": "slab",
+          "label": "Slab serif"
+        }
+      ],
+      "group": "Type"
+    },
+    {
+      "id": "color",
+      "label": "Text",
+      "type": "color",
+      "default": "#ffffff",
+      "group": "Color"
+    },
+    {
+      "id": "bar",
+      "label": "Bars",
+      "type": "color",
+      "default": "#5b6b8c",
+      "group": "Color"
+    },
+    {
+      "id": "accent",
+      "label": "Accent",
+      "type": "color",
+      "default": "#ff6b4a",
+      "group": "Color"
+    },
+    {
+      "id": "grow",
+      "label": "Grows for",
+      "type": "number",
+      "default": 1.4,
+      "unit": "s",
+      "min": 0,
+      "max": 20,
+      "soft_max": 3,
+      "step": 0.05,
+      "animatable": false,
+      "group": "Motion"
+    }
+  ]
+}

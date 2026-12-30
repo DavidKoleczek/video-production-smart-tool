@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "kind": "generator",
+  "title": "Solid",
+  "description": "One flat color over the whole canvas. Use it behind titles, or for a pause between two parts.",
+  "category": "Shapes and backgrounds",
+  "duration": 4,
+  "params": [
+    {
+      "id": "color",
+      "label": "Color",
+      "type": "color",
+      "default": "#12161c"
+    }
+  ]
+}

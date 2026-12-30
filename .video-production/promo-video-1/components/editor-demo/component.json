@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "kind": "effect",
+  "title": "Before the Landing",
+  "description": "Frame the footage in the editor, animate the pointer and show the edits to Before the Landing.",
+  "category": "Product demo",
+  "entry": "index.js",
+  "params": [
+    {
+      "id": "view",
+      "label": "View",
+      "type": "choice",
+      "default": "chat",
+      "choices": [
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "label",
+          "label": "Overview"
+        },
+        {
+          "value": "stage",
+          "label": "Timeline"
+        },
+        {
+          "value": "mark",
+          "label": "Frame markup"
+        },
+        {
+          "value": "before",
+          "label": "Compare v4"
+        },
+        {
+          "value": "after",
+          "label": "Compare current"
+        },
+        {
+          "value": "plan",
+          "label": "Plan"
+        },
+        {
+          "value": "title",
+          "label": "Inspector"
+        }
+      ]
+    },
+    {
+      "id": "heading",
+      "label": "Heading",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "id": "message",
+      "label": "Chat message",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "id": "title",
+      "label": "Label",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "id": "detail",
+      "label": "Detail",
+      "type": "text",
+      "default": ""
+    }
+  ]
+}

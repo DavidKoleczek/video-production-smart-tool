@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Export</title>
+  </head>
+  <body>
+    <!-- What is in a canvas is laid out and drawn, but only into the canvas. -->
+    <canvas id="picture">
+      <div id="canvas" class="fill"></div>
+    </canvas>
+    <!-- BT.709 with brightness from 16 to 235 and color from 16 to 240, before an encoder that takes both for all of 0 to
+    255: each color is brought in by 219/255 along its brightness and by 224/255 away from it. -->
+    <svg width="0" height="0">
+      <filter id="limited" color-interpolation-filters="sRGB">
+        <feColorMatrix
+          values="0.874263 -0.014024 -0.001416 0 0.062745
+                  -0.004169 0.864408 -0.001416 0 0.062745
+                  -0.004169 -0.014024 0.877016 0 0.062745
+                  0 0 0 1 0"
+        />
+      </filter>
+    </svg>
+    <script type="module" src="/src/stage/exporting.ts"></script>
+    <script type="module" src="/src/stage/looking.ts"></script>
+  </body>
+</html>

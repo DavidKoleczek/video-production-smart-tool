@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "kind": "effect",
+  "medium": "sound",
+  "title": "High pass",
+  "description": "Takes out what is low. Use it to clear rumble and handling noise from a voice, or for the thin sound of a small speaker.",
+  "category": "Sound",
+  "params": [
+    {
+      "id": "frequency",
+      "label": "Below",
+      "type": "number",
+      "default": 80,
+      "unit": "Hz",
+      "min": 10,
+      "max": 20000,
+      "soft_max": 1000,
+      "step": 1
+    },
+    {
+      "id": "resonance",
+      "label": "Resonance",
+      "type": "number",
+      "default": 0,
+      "description": "How much it lifts what is just above",
+      "unit": "dB",
+      "min": -20,
+      "max": 30,
+      "soft_max": 12,
+      "step": 0.1
+    }
+  ]
+}

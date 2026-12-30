@@ -1,0 +1,4 @@
+   - `video-production view-video --video $video` draws frames of the video as pictures. By default it is one sheet with a sample of all of it. It prints the path of each picture, which you then open with your tool for viewing images. Each takes a few seconds but you can run them in parallel.
+   - Frames are as large as fits on the sheet, so ask for fewer to see each better.
+   - To look closer, add `--at 3.5` for one moment, `--clip <id>` for one clip, `--cuts` for both sides of each cut, or `--from 4 --to 6 --fps 6` to judge how something moves.
+   - `video-production view-assets --video $video <paths>` does the same for the files in its assets. Look at footage before you cut it, and at pictures before you place them.

@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "kind": "effect",
+  "title": "Blur",
+  "description": "Softens the picture. Use it on a shot behind text, or animate it to bring something into focus.",
+  "category": "Picture",
+  "params": [
+    {
+      "id": "amount",
+      "label": "Amount",
+      "type": "number",
+      "default": 1.5,
+      "description": "Its reach, as a part of the canvas's height",
+      "unit": "%",
+      "min": 0,
+      "max": 50,
+      "soft_max": 8,
+      "step": 0.05
+    }
+  ]
+}

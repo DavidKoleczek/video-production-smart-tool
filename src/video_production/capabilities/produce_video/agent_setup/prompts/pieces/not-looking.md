@@ -1,0 +1,2 @@
+   - The tool cannot draw the video on this computer, so you cannot see it. Work from the document, and say in your last message that you did not look at the result.
+   - `video-production view-assets --video $video <paths>` shows you the files in its assets. It prints the path of a picture, which you then open with your tool for viewing images. Look at footage before you cut it, and at pictures before you place them.

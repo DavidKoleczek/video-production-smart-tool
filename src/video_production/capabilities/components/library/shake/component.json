@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "kind": "effect",
+  "title": "Shake",
+  "description": "The unsteadiness of a camera in the hand. Use a little for life, or animate the amount for a hit.",
+  "category": "Camera",
+  "params": [
+    {
+      "id": "amount",
+      "label": "Amount",
+      "type": "number",
+      "default": 25,
+      "unit": "%",
+      "min": 0,
+      "max": 400,
+      "step": 1,
+      "soft_max": 100
+    },
+    {
+      "id": "speed",
+      "label": "Speed",
+      "type": "number",
+      "default": 1,
+      "unit": "x",
+      "min": 0.05,
+      "max": 20,
+      "soft_max": 4,
+      "step": 0.05,
+      "animatable": false
+    },
+    {
+      "id": "roll",
+      "label": "Roll",
+      "type": "number",
+      "default": 30,
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "description": "How much of it turns the picture"
+    },
+    {
+      "id": "variation",
+      "label": "Variation",
+      "type": "number",
+      "default": 1,
+      "min": 0,
+      "max": 9999,
+      "soft_max": 100,
+      "step": 1,
+      "animatable": false
+    }
+  ]
+}
