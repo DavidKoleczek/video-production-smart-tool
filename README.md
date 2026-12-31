@@ -9,6 +9,8 @@
 
 Video Production is a [Smart Tool](https://github.com/microsoft/amplifier-smart-tools) for creating and editing videos, including animations, movies, and GIFs. Drive it from a coding agent, the command line, Python, or the bundled browser app.
 
+https://github.com/user-attachments/assets/b7a44fe1-87b3-4e3d-92a8-82cb8d4dd803
+
 ## Quickstart
 
 > [!WARNING]
