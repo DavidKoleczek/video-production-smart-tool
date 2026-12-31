@@ -1,0 +1,96 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import ModesShowcase from "../components/ModesShowcase.astro";
+import FeedbackShowcase from "../components/FeedbackShowcase.astro";
+import BundledShowcase from "../components/BundledShowcase.astro";
+import {
+  AMPLIFIER_SMART_TOOLS_URL,
+  DOCS_URL,
+  RELEASES_URL,
+  REPO_URL,
+  SEO_DESCRIPTION,
+  SEO_TITLE,
+  SITE_NAME,
+  absoluteUrl,
+} from "../lib/site";
+
+const siteUrl = absoluteUrl("", Astro.site);
+const ogImageUrl = absoluteUrl("og-image.png", Astro.site);
+const demoVideoUrl = absoluteUrl("media/demo.mp4", Astro.site);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}#website`,
+      name: SITE_NAME,
+      url: siteUrl,
+      description: SEO_DESCRIPTION,
+      inLanguage: "en-US",
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${siteUrl}#software`,
+      name: SITE_NAME,
+      alternateName: "Video Production Smart Tool",
+      description: SEO_DESCRIPTION,
+      url: siteUrl,
+      image: ogImageUrl,
+      applicationCategory: "MultimediaApplication",
+      applicationSubCategory: "Video Editing",
+      operatingSystem: "Windows, macOS, Linux",
+      license: "https://opensource.org/licenses/MIT",
+      isAccessibleForFree: true,
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+      },
+      downloadUrl: RELEASES_URL,
+      softwareHelp: DOCS_URL,
+      sameAs: [REPO_URL],
+      author: {
+        "@type": "Person",
+        name: "David Koleczek",
+        url: "https://github.com/DavidKoleczek",
+      },
+      isPartOf: {
+        "@type": "WebSite",
+        name: "Amplifier Smart Tools",
+        url: AMPLIFIER_SMART_TOOLS_URL,
+      },
+      featureList: [
+        "Create and edit videos through chat, a section-by-section plan, or a multi-track timeline kept in sync",
+        "Direct frame markup with boxes, circles, arrows, sketches, and notes attached straight to agent chats",
+        "Built-in version history, side-by-side cut comparison, and non-destructive forks",
+        "Desktop, window, web page, terminal, camera, and microphone recording placed directly onto synced tracks on Windows",
+        "Bundled Image Design and Audio Production smart tools for generating images, SVGs, sound effects, voice-overs, and transcripts",
+        "38 built-in title, motion graphic, effect, and transition components plus custom local and shared JS/HTML components",
+        "Up to 4K MP4 export, Python library (video_production.lib), CLI (video-production), and local browser or Windows app",
+      ],
+    },
+    {
+      "@type": "VideoObject",
+      "@id": `${siteUrl}#demo-video`,
+      name: "Video Production Workspace Demo",
+      description:
+        "Walkthrough of directing an agent, marking up frames, comparing cuts, editing from a plan, and adjusting clips in Video Production.",
+      thumbnailUrl: [ogImageUrl],
+      contentUrl: demoVideoUrl,
+      uploadDate: "2026-12-30T00:00:00Z",
+      duration: "PT34S",
+      encodingFormat: "video/mp4",
+      inLanguage: "en-US",
+    },
+  ],
+};
+---
+
+<Layout title={SEO_TITLE} description={SEO_DESCRIPTION} stackedFooter={true} jsonLd={jsonLd}>
+  <Hero />
+  <ModesShowcase />
+  <FeedbackShowcase />
+  <BundledShowcase />
+</Layout>

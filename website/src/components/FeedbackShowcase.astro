@@ -1,0 +1,152 @@
+---
+import { Image } from "astro:assets";
+import Icon, { type IconName } from "./Icon.astro";
+import shotMarkup from "../assets/screenshots/04-markup.webp";
+import shotVersions from "../assets/screenshots/05-versions.webp";
+import { CONTENT } from "../data/content";
+
+const { title, lead, carouselAriaLabel, tabsAriaLabel, slides: copy } =
+  CONTENT.feedbackBand;
+
+const slides: ReadonlyArray<{
+  id: string;
+  label: string;
+  icon: IconName;
+  alt: string;
+  image: ImageMetadata;
+}> = [
+  {
+    id: "markup",
+    ...copy.markup,
+    icon: "mark",
+    image: shotMarkup,
+  },
+  {
+    id: "compare",
+    ...copy.compare,
+    icon: "compare",
+    image: shotVersions,
+  },
+];
+---
+
+<section class="band band--pastel band--overlap feedback-band" aria-labelledby="feedback-band-title">
+  <div class="container feedback-band__grid">
+    <div class="feedback-band__copy">
+      <h2 id="feedback-band-title" class="feedback-band__title">
+        {title}
+      </h2>
+      <p class="feedback-band__lead">
+        {lead}
+      </p>
+    </div>
+
+    <div class="feedback-band__media">
+      <div
+        class="carousel"
+        data-carousel="feedback"
+        data-paused="false"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label={carouselAriaLabel}
+      >
+        <div class="carousel__stage" data-carousel-stage>
+          {
+            slides.map((slide, index) => (
+              <figure
+                class:list={["carousel__slide", index === 0 && "is-active"]}
+                data-carousel-slide={index}
+                aria-hidden={index === 0 ? "false" : "true"}
+              >
+                <Image
+                  src={slide.image}
+                  alt={slide.alt}
+                  width={1600}
+                  height={1000}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            ))
+          }
+        </div>
+
+        <div class="carousel__tabs feedback-tabs" role="tablist" aria-label={tabsAriaLabel}>
+          {
+            slides.map((slide, index) => (
+              <button
+                type="button"
+                role="tab"
+                class:list={["carousel__tab", index === 0 && "is-active"]}
+                aria-selected={index === 0 ? "true" : "false"}
+                data-carousel-tab={index}
+              >
+                <span class="carousel__progress" aria-hidden="true" data-carousel-progress></span>
+                <Icon name={slide.icon} size={14} />
+                <span>{slide.label}</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { startCarousel } from "../lib/carousel";
+
+  document.querySelectorAll<HTMLElement>("[data-carousel='feedback']").forEach(startCarousel);
+</script>
+
+<style>
+  .feedback-band {
+    --band-bg: var(--pastel-blue);
+    z-index: 2;
+    background-color: var(--pastel-blue);
+    padding-top: clamp(40px, 5.2vw, 74px);
+    padding-bottom: calc(clamp(40px, 5.2vw, 74px) + var(--radius-band));
+  }
+
+  .feedback-band__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: center;
+  }
+
+  .feedback-band__copy {
+    max-width: 440px;
+  }
+
+  .feedback-band__title {
+    margin: 0;
+    font-size: clamp(1.875rem, 3vw, 2.5rem);
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--on-pastel);
+  }
+
+  .feedback-band__lead {
+    margin: 14px 0 0;
+    font-size: clamp(0.975rem, 1.15vw, 1.0625rem);
+    line-height: 1.55;
+    color: var(--on-pastel);
+  }
+
+  .feedback-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 960px) {
+    .feedback-band__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .feedback-band__copy {
+      max-width: 560px;
+    }
+  }
+</style>

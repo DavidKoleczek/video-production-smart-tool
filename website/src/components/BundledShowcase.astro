@@ -1,0 +1,707 @@
+---
+import Icon, { type IconName } from "./Icon.astro";
+import { CONTENT } from "../data/content";
+
+const { title, lead, tabsAriaLabel, tabs, recording, media } =
+  CONTENT.bundledBand;
+
+interface TreeChild {
+  readonly name: string;
+  readonly tone?: string;
+}
+
+interface TreeEntry {
+  readonly name: string;
+  readonly tone?: string;
+  readonly children?: ReadonlyArray<TreeChild>;
+}
+
+const treeEntries: ReadonlyArray<TreeEntry> = media.workspaceTree.entries;
+
+const tabItems: ReadonlyArray<{ id: string; label: string; icon: IconName }> = [
+  { id: "recording", label: tabs.recording, icon: "record" },
+  { id: "media", label: tabs.media, icon: "image" },
+];
+---
+
+<section class="band band--pastel band--overlap bundled-band" aria-labelledby="bundled-band-title">
+  <div class="container bundled-band__grid">
+    <div class="bundled-band__copy">
+      <h2 id="bundled-band-title" class="bundled-band__title">
+        {title}
+      </h2>
+      <p class="bundled-band__lead">
+        {lead}
+      </p>
+    </div>
+
+    <div class="bundled-band__media">
+      <div class="app-surface bundled-board" data-panel-tabs="bundled">
+        <div class="bundled-board__tabs" role="tablist" aria-label={tabsAriaLabel}>
+          {
+            tabItems.map((tab, index) => (
+              <button
+                type="button"
+                role="tab"
+                class:list={["bundled-board__tab", index === 0 && "is-active"]}
+                data-tab-btn={tab.id}
+                aria-selected={index === 0 ? "true" : "false"}
+                aria-controls={`bundled-panel-${tab.id}`}
+                id={`bundled-tab-${tab.id}`}
+              >
+                <Icon name={tab.icon} size={14} />
+                <span>{tab.label}</span>
+              </button>
+            ))
+          }
+        </div>
+
+        <div class="bundled-board__stage">
+          <div
+            class="bundled-board__panel is-active"
+            role="tabpanel"
+            id="bundled-panel-recording"
+            aria-labelledby="bundled-tab-recording"
+            data-tab-panel="recording"
+            aria-hidden="false"
+          >
+            <div class="source-grid">
+              {
+                recording.sources.map((source) => (
+                  <div class="source-item">
+                    <span class:list={["source-item__badge", `tone--${source.tone}`]}>
+                      <Icon name={source.icon} size={15} />
+                    </span>
+                    <div class="source-item__copy">
+                      <span class="source-item__name">{source.name}</span>
+                      <span class="source-item__detail">{source.detail}</span>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+
+            <div class="sync-section">
+              <div class="sync-section__label">{recording.tracksHeader}</div>
+              <div class="sync-section__lanes">
+                {
+                  recording.tracks.map((track) => (
+                    <div class="sync-lane">
+                      <span class="mono-annotation sync-lane__id">{track.lane}</span>
+                      <div class:list={["sync-lane__clip", `tone--${track.tone}`]}>
+                        <span class="mono-value sync-lane__file">{track.file}</span>
+                        <span class="mono-annotation sync-lane__meta">{track.meta}</span>
+                      </div>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bundled-board__panel"
+            role="tabpanel"
+            id="bundled-panel-media"
+            aria-labelledby="bundled-tab-media"
+            data-tab-panel="media"
+            aria-hidden="true"
+          >
+            <div class="media-layout">
+              <div class="media-tools">
+                {
+                  media.tools.map((tool) => (
+                    <article class="tool-item">
+                      <a
+                        class="tool-item__title"
+                        href={tool.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span>{tool.name}</span>
+                        <Icon name="link-out" size={12} />
+                      </a>
+                      <p class="tool-item__summary">{tool.summary}</p>
+                      <ul class="tool-item__list">
+                        {
+                          tool.highlights.map((item) => (
+                            <li>{item}</li>
+                          ))
+                        }
+                      </ul>
+                    </article>
+                  ))
+                }
+              </div>
+
+              <aside class="workspace-aside" aria-label={media.workspaceTreeAriaLabel}>
+                <div class="workspace-aside__head">
+                  <span class="workspace-aside__label">{media.footerLabel}</span>
+                  <span class="workspace-aside__detail">{media.footerDetail}</span>
+                </div>
+
+                <div class="file-tree">
+                  <div class="file-tree__root">{media.workspaceTree.root}</div>
+                  <ul class="file-tree__list">
+                    {
+                      treeEntries.map((entry) => (
+                        <li class="file-tree__branch">
+                          <div
+                            class:list={[
+                              "file-tree__row",
+                              entry.name.endsWith("/") && "file-tree__row--dir",
+                            ]}
+                          >
+                            {entry.tone && (
+                              <span
+                                class:list={["file-tree__dot", `tone--${entry.tone}`]}
+                                aria-hidden="true"
+                              />
+                            )}
+                            <span>{entry.name}</span>
+                          </div>
+                          {entry.children && (
+                            <ul class="file-tree__children">
+                              {entry.children.map((child) => (
+                                <li class="file-tree__child">
+                                  <div class="file-tree__row file-tree__row--file">
+                                    {child.tone && (
+                                      <span
+                                        class:list={["file-tree__dot", `tone--${child.tone}`]}
+                                        aria-hidden="true"
+                                      />
+                                    )}
+                                    <span>{child.name}</span>
+                                  </div>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </li>
+                      ))
+                    }
+                  </ul>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-panel-tabs='bundled']").forEach((root) => {
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-tab-btn]"));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-tab-panel]"));
+
+    const select = (id: string) => {
+      buttons.forEach((btn) => {
+        const active = btn.dataset.tabBtn === id;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      panels.forEach((panel) => {
+        const active = panel.dataset.tabPanel === id;
+        panel.classList.toggle("is-active", active);
+        panel.setAttribute("aria-hidden", active ? "false" : "true");
+      });
+    };
+
+    buttons.forEach((btn, index) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.tabBtn) select(btn.dataset.tabBtn);
+      });
+      btn.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        const next =
+          buttons[(index + (event.key === "ArrowRight" ? 1 : -1) + buttons.length) % buttons.length];
+        if (next?.dataset.tabBtn) {
+          select(next.dataset.tabBtn);
+          next.focus();
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .bundled-band {
+    --band-bg: var(--pastel-mint);
+    z-index: 3;
+    background-color: var(--pastel-mint);
+    padding-top: clamp(40px, 5.2vw, 74px);
+    padding-bottom: calc(clamp(40px, 5.2vw, 74px) + var(--radius-band));
+  }
+
+  .bundled-band__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: center;
+  }
+
+  .bundled-band__media {
+    order: 1;
+  }
+
+  .bundled-band__copy {
+    order: 2;
+    max-width: 440px;
+  }
+
+  .bundled-band__title {
+    margin: 0;
+    font-size: clamp(1.875rem, 3vw, 2.5rem);
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--on-pastel);
+  }
+
+  .bundled-band__lead {
+    margin: 14px 0 0;
+    font-size: clamp(0.975rem, 1.15vw, 1.0625rem);
+    line-height: 1.55;
+    color: var(--on-pastel);
+  }
+
+  .bundled-board {
+    background-color: var(--panel);
+  }
+
+  .bundled-board__tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-bottom: 1px solid var(--line-strong);
+    background-color: var(--panel);
+  }
+
+  .bundled-board__tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 0;
+    background-color: var(--panel);
+    color: var(--ink-muted);
+    font-size: 13px;
+    line-height: 1.25;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .bundled-board__tab + .bundled-board__tab {
+    border-left: 1px solid var(--line);
+  }
+
+  .bundled-board__tab:hover {
+    background-color: var(--hover);
+    color: var(--ink);
+  }
+
+  .bundled-board__tab.is-active {
+    background-color: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  .bundled-board__tab.is-active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background-color: var(--accent-ink);
+  }
+
+  .bundled-board__tab:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--ink);
+    z-index: 1;
+  }
+
+  .bundled-board__stage {
+    display: grid;
+  }
+
+  /* Stack both panels in the same grid cell so switching tabs never shifts height. */
+  .bundled-board__panel {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 120ms ease-out;
+  }
+
+  .bundled-board__panel.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  /* Pastel accents reused from the app's clip color palette */
+  .tone--blue {
+    background-color: var(--pastel-blue);
+  }
+  .tone--lilac {
+    background-color: var(--pastel-lilac);
+  }
+  .tone--mint {
+    background-color: var(--pastel-mint);
+  }
+  .tone--peach {
+    background-color: var(--pastel-peach);
+  }
+  .tone--rose {
+    background-color: var(--pastel-rose);
+  }
+  .tone--butter {
+    background-color: var(--pastel-butter);
+  }
+
+  /* Panel 1: Recording */
+  .source-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 24px;
+    padding: 18px 22px;
+    flex: 1;
+    align-content: center;
+  }
+
+  .source-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .source-item__badge {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-md);
+    color: var(--on-pastel);
+    flex-shrink: 0;
+  }
+
+  .source-item__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .source-item__name {
+    font-size: 13.5px;
+    line-height: 1.25;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .source-item__detail {
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: var(--ink-muted);
+  }
+
+  .sync-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 22px 16px;
+    border-top: 1px solid var(--line);
+    background-color: var(--field);
+  }
+
+  .sync-section__label {
+    font-size: 12.5px;
+    line-height: 1.3;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .sync-section__lanes {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .sync-lane {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sync-lane__id {
+    color: var(--ink-muted);
+  }
+
+  .sync-lane__clip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 5px 10px;
+    border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+    border-radius: var(--radius-sm);
+    color: var(--on-pastel);
+  }
+
+  .sync-lane__file {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sync-lane__meta {
+    color: color-mix(in srgb, var(--on-pastel) 72%, transparent);
+    white-space: nowrap;
+  }
+
+  /* Panel 2: Images & Audio */
+  .media-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    flex: 1;
+  }
+
+  .media-tools {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .tool-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 18px 22px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .tool-item + .tool-item {
+    border-top: 1px solid var(--line);
+  }
+
+  .tool-item__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    width: fit-content;
+    font-size: 14px;
+    line-height: 1.25;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .tool-item__title:hover {
+    color: var(--accent-ink);
+  }
+
+  .tool-item__summary {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.48;
+    color: var(--ink-muted);
+  }
+
+  .tool-item__list {
+    margin: 2px 0 0;
+    padding: 0 0 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12.5px;
+    line-height: 1.42;
+    color: var(--ink);
+  }
+
+  .tool-item__list li::marker {
+    color: var(--accent-ink);
+  }
+
+  .workspace-aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    padding: 20px 22px;
+    border-left: 1px solid var(--line);
+    background-color: var(--field);
+    min-width: 0;
+  }
+
+  .workspace-aside__head {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .workspace-aside__label {
+    font-size: 13px;
+    line-height: 1.3;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .workspace-aside__detail {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--ink-muted);
+  }
+
+  .file-tree {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 21px;
+    min-width: 0;
+  }
+
+  .file-tree__root {
+    color: var(--ink);
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .file-tree__list,
+  .file-tree__children {
+    list-style: none;
+    margin: 2px 0 0;
+    padding: 0;
+  }
+
+  .file-tree__children {
+    margin-top: 0;
+  }
+
+  .file-tree__branch,
+  .file-tree__child {
+    position: relative;
+    padding-left: 18px;
+  }
+
+  .file-tree__branch::before,
+  .file-tree__child::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background-color: color-mix(in srgb, var(--line-control) 42%, transparent);
+  }
+
+  .file-tree__branch:last-child::before,
+  .file-tree__child:last-child::before {
+    bottom: auto;
+    height: 11px;
+  }
+
+  .file-tree__branch::after,
+  .file-tree__child::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 10px;
+    width: 9px;
+    height: 1px;
+    background-color: color-mix(in srgb, var(--line-control) 42%, transparent);
+  }
+
+  .file-tree__row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .file-tree__row--dir {
+    font-weight: 500;
+  }
+
+  .file-tree__row--file {
+    color: var(--ink-muted);
+  }
+
+  .file-tree__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 960px) {
+    .bundled-band__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .bundled-band__copy {
+      order: 1;
+      max-width: 560px;
+    }
+
+    .bundled-band__media {
+      order: 2;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .media-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tool-item {
+      padding: 16px;
+    }
+
+    .workspace-aside {
+      padding: 16px;
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .source-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 13px;
+      padding: 16px;
+    }
+
+    .sync-section {
+      padding: 14px 16px 16px;
+    }
+
+    .bundled-board__tab {
+      font-size: 12.5px;
+      padding: 8px 8px;
+    }
+  }
+</style>

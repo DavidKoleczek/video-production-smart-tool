@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <g id="tile"><rect width="512" height="512" rx="112" fill="#12161c"/></g>
+  <g id="clapperboard" fill="#eef2f6">
+    <g id="board"><path d="M72 184L184 149L142.2 256L440 256L440 320L320 320L320 440L72 440Z"/></g>
+    <g id="stripes"><path d="M232 134L312 109L280 191L200 216ZM360 94L440 69L408 151L328 176Z"/></g>
+  </g>
+  <g id="square"><path d="M352 352h88v88h-88z" fill="#b39df2"/></g>
+</svg>

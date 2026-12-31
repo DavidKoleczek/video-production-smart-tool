@@ -1,0 +1,177 @@
+---
+import { Image } from "astro:assets";
+import Icon, { type IconName } from "./Icon.astro";
+import shotChat from "../assets/screenshots/01-chat.webp";
+import shotPlan from "../assets/screenshots/02-plan.webp";
+import shotTimeline from "../assets/screenshots/03-timeline.webp";
+import { CONTENT } from "../data/content";
+
+const { title, lead, carouselAriaLabel, tabsAriaLabel, slides: copy } =
+  CONTENT.modesBand;
+
+const slides: ReadonlyArray<{
+  id: string;
+  label: string;
+  icon: IconName;
+  alt: string;
+  image: ImageMetadata;
+}> = [
+  {
+    id: "chat",
+    ...copy.chat,
+    icon: "chat",
+    image: shotChat,
+  },
+  {
+    id: "plan",
+    ...copy.plan,
+    icon: "columns",
+    image: shotPlan,
+  },
+  {
+    id: "timeline",
+    ...copy.timeline,
+    icon: "film",
+    image: shotTimeline,
+  },
+];
+---
+
+<section class="band band--pastel modes-band" aria-labelledby="modes-band-title">
+  <div class="container modes-band__grid">
+    <div class="modes-band__copy">
+      <h2 id="modes-band-title" class="modes-band__title">
+        {title}
+      </h2>
+      <p class="modes-band__lead">
+        {lead}
+      </p>
+    </div>
+
+    <div class="modes-band__media">
+      <div
+        class="carousel"
+        data-carousel="modes"
+        data-paused="false"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label={carouselAriaLabel}
+      >
+        <div class="carousel__stage" data-carousel-stage>
+          {
+            slides.map((slide, index) => (
+              <figure
+                class:list={["carousel__slide", index === 0 && "is-active"]}
+                data-carousel-slide={index}
+                aria-hidden={index === 0 ? "false" : "true"}
+              >
+                <Image
+                  src={slide.image}
+                  alt={slide.alt}
+                  width={1600}
+                  height={1000}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                />
+              </figure>
+            ))
+          }
+        </div>
+
+        <div class="carousel__tabs modes-tabs" role="tablist" aria-label={tabsAriaLabel}>
+          {
+            slides.map((slide, index) => (
+              <button
+                type="button"
+                role="tab"
+                class:list={["carousel__tab", index === 0 && "is-active"]}
+                aria-selected={index === 0 ? "true" : "false"}
+                data-carousel-tab={index}
+              >
+                <span class="carousel__progress" aria-hidden="true" data-carousel-progress></span>
+                <Icon name={slide.icon} size={14} />
+                <span>{slide.label}</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { startCarousel } from "../lib/carousel";
+
+  document.querySelectorAll<HTMLElement>("[data-carousel='modes']").forEach(startCarousel);
+</script>
+
+<style>
+  .modes-band {
+    --band-bg: var(--pastel-lilac);
+    z-index: 1;
+    background-color: var(--pastel-lilac);
+    padding-top: clamp(40px, 5.2vw, 74px);
+    padding-bottom: calc(clamp(40px, 5.2vw, 74px) + var(--radius-band));
+  }
+
+  .modes-band__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: center;
+  }
+
+  .modes-band__media {
+    order: 1;
+  }
+
+  .modes-band__copy {
+    order: 2;
+    max-width: 440px;
+  }
+
+  .modes-band__title {
+    margin: 0;
+    font-size: clamp(1.875rem, 3vw, 2.5rem);
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--on-pastel);
+  }
+
+  .modes-band__lead {
+    margin: 14px 0 0;
+    font-size: clamp(0.975rem, 1.15vw, 1.0625rem);
+    line-height: 1.55;
+    color: var(--on-pastel);
+  }
+
+  .modes-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (max-width: 960px) {
+    .modes-band__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .modes-band__copy {
+      order: 1;
+      max-width: 560px;
+    }
+
+    .modes-band__media {
+      order: 2;
+    }
+  }
+
+  @media (max-width: 460px) {
+    .modes-tabs :global(.carousel__tab) {
+      height: 38px;
+      padding: 0 8px;
+      font-size: 12px;
+    }
+  }
+</style>
