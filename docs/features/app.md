@@ -39,7 +39,7 @@ On viewports narrower than 1000 px, the left pane starts collapsed when both sid
 
 ## New video
 
-New video asks for a description, files, a name, a length, and the view to start in (Plan, Overview, or Timeline). The files are brought into the video's assets, and then an agent is asked for what is described: it writes the plan and makes the video from it. Without a description the video is only opened.
+New video asks for a description, files, a name, a length, the model and the reasoning effort, and the view to start in (Plan, Overview, or Timeline). The files are brought into the video's assets, and then an agent is asked for what is described: it writes the plan and makes the video from it. Without a description the video is only opened.
 
 ## Plan
 
@@ -51,7 +51,7 @@ A message goes to an agent of [`produce-video`](producing.md) with what is picke
 
 - The agent works in a process of its own, so it goes on when the page is reloaded or closed, another video is opened, or the app stops.
 - A link in what it says opens in the app: a file, a reference, or an export in the monitor, a component in the library, and what is in another video there. One to a web page opens in the browser, and one to any other file reads as plain text.
-- Its steps show as they happen, and a strip over the message says what it does, for how long, and has Stop. What is written meanwhile is sent to it.
+- The chat says which model and reasoning effort a session was started with. Its steps show as they happen, and a strip over the message says what it does, for how long, and has Stop. What is written meanwhile is sent to it.
 - Once it is done, a line says what changed in each video, by the name of the version if [one was saved](versions.md#what-a-version-is-saved-for), with the clips to go to and the exported file, which plays in the monitor. Compare looks from one to the other, and Take back restores the video as the agent found it. They are there until the video has a newer version.
 - An old chat goes on with the model it ran on last. A model of another agent provider starts a new session in it.
 - Several chats can have an agent at work. The list of videos shows which have one, and the chat button in the top bar does while the chat is closed.

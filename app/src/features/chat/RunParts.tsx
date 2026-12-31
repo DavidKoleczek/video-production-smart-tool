@@ -1,13 +1,36 @@
+import type { ReactNode } from "react";
+
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { LoadingMark } from "@/components/ui/loading-mark";
 import { Notice } from "@/components/ui/notice";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import type { RunRecord } from "@/connection/api";
-import { effortLabel, modelLabel, useOffered } from "@/features/chat/agents";
+import { agentLabel, modelLabel, useOffered } from "@/features/chat/agents";
 import { ChangedLine } from "@/features/chat/ChangedLine";
 import { doingNow, type Turn } from "@/features/chat/thread";
 import { between, useAgo, useElapsed } from "@/lib/time";
+
+/** What an agent has under way before there is anything of it to show. */
+export function Underway({ children }: { children: ReactNode }) {
+  return (
+    <li className="flex shrink-0 items-center gap-2 text-label text-ink-muted">
+      <LoadingMark />
+      {children}
+    </li>
+  );
+}
+
+/** The agent a session was started with. */
+export function SessionStart({ run }: { run: RunRecord }) {
+  const { models } = useOffered();
+  return (
+    <li className="shrink-0 mono-annotation text-ink-muted">
+      Started with{" "}
+      {agentLabel(modelLabel(models, run.model), run.reasoning_effort)}
+    </li>
+  );
+}
 
 /** How a run ended: what it changed, what kept it from its end, and what it took. */
 export function RunEnd({
@@ -43,8 +66,7 @@ export function RunEnd({
       )}
       <li className="shrink-0 mono-annotation text-ink-muted">
         {[
-          modelLabel(models, run.model),
-          effortLabel(run.reasoning_effort).toLowerCase(),
+          agentLabel(modelLabel(models, run.model), run.reasoning_effort),
           took,
           when,
         ]

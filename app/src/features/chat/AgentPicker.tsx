@@ -18,6 +18,7 @@ import {
   providerLabel,
   providerOf,
   useOffered,
+  withModel,
   type Agent,
   type Effort,
 } from "@/features/chat/agents";
@@ -69,10 +70,7 @@ export function AgentPicker({
           onValueChange={(id: string) => {
             const model = offered.find((each) => each.id === id);
             if (model) {
-              const effort = model.reasoning_efforts.includes(agent.effort)
-                ? agent.effort
-                : model.default_reasoning_effort;
-              pickAgent(chat, { model, effort });
+              pickAgent(chat, withModel(agent, model));
             }
           }}
         >

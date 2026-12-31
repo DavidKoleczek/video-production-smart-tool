@@ -1,7 +1,7 @@
 ---
 smart_tool_format: 1
 name: video-production
-version: 0.1.0
+version: 0.1.1
 description: >-
   Creates and edits videos, including animations, movies, and GIFs.
 use_cases:

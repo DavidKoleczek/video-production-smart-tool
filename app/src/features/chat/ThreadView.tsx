@@ -2,12 +2,11 @@ import { Fragment, useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { LoadingMark } from "@/components/ui/loading-mark";
 import { AgentText } from "@/features/chat/AgentText";
-import { useOffered } from "@/features/chat/agents";
+import { agentLabel, useOffered } from "@/features/chat/agents";
 import type { Pending } from "@/features/chat/chats";
 import { Answered, Asked, CopyPrompt } from "@/features/chat/MessageView";
-import { RunEnd } from "@/features/chat/RunParts";
+import { RunEnd, SessionStart, Underway } from "@/features/chat/RunParts";
 import { StepBlock } from "@/features/chat/StepBlock";
 import type { Block, Turn } from "@/features/chat/thread";
 
@@ -48,6 +47,10 @@ function BlockView({
         </Asked>
       );
     }
+    case "started":
+      return <SessionStart run={block.run} />;
+    case "thinking":
+      return <Underway>Thinking</Underway>;
     case "said":
       return (
         <li className="shrink-0">
@@ -164,12 +167,13 @@ export function ThreadView({
               text={pending.text}
               references={pending.references}
               files={pending.files}
+              waiting={pending.starts === null && models?.length !== 0}
             />
-            {models?.length !== 0 && (
-              <li className="flex shrink-0 items-center gap-2 text-label text-ink-muted">
-                <LoadingMark />
-                Starting
-              </li>
+            {pending.starts && (
+              <Underway>
+                Starting{" "}
+                {agentLabel(pending.starts.model.label, pending.starts.effort)}
+              </Underway>
             )}
           </>
         )}

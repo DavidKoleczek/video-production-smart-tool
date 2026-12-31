@@ -1,8 +1,8 @@
 import { callTool, type Chat, type Reference } from "@/connection/api";
 import { DEFAULT_CHATS } from "@/connection/api.gen";
 import { describe } from "@/connection/errors";
-import { activity, readActivity } from "@/features/chat/activity";
-import { agentIn } from "@/features/chat/agents";
+import { activity, goingIn, readActivity } from "@/features/chat/activity";
+import { agentIn, type Agent } from "@/features/chat/agents";
 import {
   changeDraftOf,
   draft,
@@ -29,6 +29,8 @@ export type Pending = {
   text: string;
   references: Reference[];
   files: string[];
+  /** The agent that starts on it; null when it goes to one at work, or there is none. */
+  starts: Agent | null;
 };
 
 type State = {
@@ -225,7 +227,10 @@ async function send(
   if (!id) {
     return false;
   }
-  change({ pending: { chat, text, references, files }, error: null });
+  const { runs } = activity.get();
+  const agent = agentIn(chat, runs);
+  const starts = goingIn(runs, chat) ? null : agent;
+  change({ pending: { chat, text, references, files, starts }, error: null });
   try {
     // What is pointed at has to be in the document the agent reads.
     await flushVideo();
@@ -235,7 +240,6 @@ async function send(
       text,
       references: stamped(references),
     };
-    const agent = agentIn(chat, activity.get().runs);
     if (agent === null) {
       const { chats } = await callTool("send_message", said);
       if (id === owner) {

@@ -27,6 +27,10 @@ export type Block =
       /** Why it did not reach the agent, when it did not. */
       failed: string | null;
     }
+  /** Its agent started a new session, rather than going on in that of the run before. */
+  | { kind: "started"; key: string; run: RunRecord }
+  /** Its agent has the last message, and has shown nothing since. */
+  | { kind: "thinking"; key: string }
   | { kind: "said"; key: string; text: string }
   | {
       kind: "steps";
@@ -71,7 +75,18 @@ const latestOf = (steps: Step[]): string =>
     .map((step) => step.finished ?? step.started)
     .reduce((a, b) => (Date.parse(b) > Date.parse(a) ? b : a));
 
-function turnOf(run: RunRecord, events: RunEvent[], messages: Message[]): Turn {
+/** Whether a run is known to have started a session. Its record says so a moment after the run began, but the first in a
+ * chat has none to go on in. */
+const startsSession = (run: RunRecord, isFirst: boolean): boolean =>
+  !run.goes_on &&
+  (run.session_id !== null || (isFirst && run.status === "running"));
+
+function turnOf(
+  run: RunRecord,
+  events: RunEvent[],
+  messages: Message[],
+  isStart: boolean,
+): Turn {
   const [asked, ...others] = messages;
   const isOver = events.some(
     ({ kind }) => kind === "finished" || kind === "failed",
@@ -85,6 +100,9 @@ function turnOf(run: RunRecord, events: RunEvent[], messages: Message[]): Turn {
     live: run.status === "running" && !isOver,
     after: null,
   };
+  if (isStart) {
+    turn.blocks.push({ kind: "started", key: `${run.id}:started`, run });
+  }
   const byId = new Map(others.map((message) => [message.id, message]));
   const byKey = new Map<string, Step>();
   // The reasoning that has not ended yet.
@@ -209,6 +227,12 @@ function turnOf(run: RunRecord, events: RunEvent[], messages: Message[]): Turn {
       block.latest = turn.live && turn.after === null && block === last;
     }
   }
+  const isUnanswered =
+    last?.kind === "started" ||
+    (last?.kind === "message" && !last.waiting && last.failed === null);
+  if (turn.live && turn.after === null && isUnanswered) {
+    turn.blocks.push({ kind: "thinking", key: `${run.id}:thinking` });
+  }
   if (!turn.live) {
     turn.blocks.push({ kind: "ended", key: `${run.id}:ended`, run });
   }
@@ -236,6 +260,7 @@ export function turnsOf(chat: Chat, runs: RunRecord[], events: Events): Turn[] {
       byRun.set(message.run, [...(byRun.get(message.run) ?? []), message]);
     }
   }
+  const first = runs.find((run) => run.chat === chat.id);
   const turns: Turn[] = [];
   const shown = new Set<string>();
   for (const message of chat.messages) {
@@ -250,10 +275,11 @@ export function turnsOf(chat: Chat, runs: RunRecord[], events: Events): Turn[] {
     }
     shown.add(run.id);
     const messages = byRun.get(run.id)!;
-    const from = [did, run.status, messages.length];
+    const isStart = startsSession(run, run === first);
+    const from = [did, run.status, messages.length, isStart];
     let kept = made.get(run.id);
     if (!kept || kept.from.some((each, index) => each !== from[index])) {
-      kept = { from, turn: turnOf(run, did, messages) };
+      kept = { from, turn: turnOf(run, did, messages, isStart) };
       made.set(run.id, kept);
     }
     turns.push(kept.turn);

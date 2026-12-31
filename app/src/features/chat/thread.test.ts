@@ -106,6 +106,7 @@ test("a run shows what was asked, said, and done, in the order it came", () => {
   assert.equal(others.length, 0);
   assert.deepEqual(kinds(turn.blocks), [
     "message",
+    "started",
     "steps",
     "message",
     "steps",
@@ -171,6 +172,62 @@ test("while an agent is at work it says what it does, and what it has yet to tak
   assert.equal(kinds(goingOn.blocks).includes("ended"), false);
 });
 
+test("an agent that has shown nothing since the last message is thinking", () => {
+  const at = (...more: RunEvent[]) =>
+    kinds(
+      turnsOf(
+        chat(
+          message("Longer", { run: "four" }),
+          message("Slower", { run: "four" }),
+        ),
+        [run("four", "running")],
+        new Map([["four", [event("started"), ...more]]]),
+      )[0].blocks,
+    );
+  const looks = calls("look", "ls");
+  const steered = event("steered", { message: "Slower", error: null });
+  const missed = event("steered", { message: "Slower", error: "Gone." });
+
+  // The message has yet to reach the agent, which shows on it.
+  assert.deepEqual(at(), ["message", "started", "message"]);
+  assert.deepEqual(at(looks, steered), [
+    "message",
+    "started",
+    "steps",
+    "message",
+    "thinking",
+  ]);
+  assert.equal(at(looks, missed).includes("thinking"), false);
+  assert.equal(at(steered, looks).includes("thinking"), false);
+  assert.equal(at(steered, event("checking")).includes("thinking"), false);
+});
+
+test("a run says which agent a session was started with, and not when it goes on in one", () => {
+  const first = {
+    ...run("five", "running"),
+    session_id: null,
+  };
+  const at = (second: Partial<RunRecord>) =>
+    turnsOf(
+      chat(
+        message("Longer", { run: "five" }),
+        message("Slower", { run: "six" }),
+      ),
+      [first, { ...run("six", "running"), ...second }],
+      new Map([
+        ["five", [event("started")]],
+        ["six", [event("started")]],
+      ]),
+    ).map(({ blocks }) => kinds(blocks));
+  const starts = ["message", "started", "thinking"];
+  const goesOn = ["message", "thinking"];
+
+  // Until its agent is there, whether a later one goes on is not known.
+  assert.deepEqual(at({ session_id: null }), [starts, goesOn]);
+  assert.deepEqual(at({ goes_on: true }), [starts, goesOn]);
+  assert.deepEqual(at({}), [starts, starts]);
+});
+
 test("a run whose process is gone has ended, with what it was at left unfinished", () => {
   const [turn] = turnsOf(
     chat(message("Longer", { run: "three" })),
@@ -178,7 +235,12 @@ test("a run whose process is gone has ended, with what it was at left unfinished
     new Map([["three", [event("started"), calls("look", "ls")]]]),
   );
 
-  assert.deepEqual(kinds(turn.blocks), ["message", "steps", "ended"]);
+  assert.deepEqual(kinds(turn.blocks), [
+    "message",
+    "started",
+    "steps",
+    "ended",
+  ]);
   assert.equal(turn.steps[0].state, "unfinished");
 });
 

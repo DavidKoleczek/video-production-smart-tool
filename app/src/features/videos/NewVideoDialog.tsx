@@ -7,6 +7,7 @@ import { Icon, type IconName } from "@/components/ui/icon";
 import { Notice } from "@/components/ui/notice";
 import { describe } from "@/connection/errors";
 import { hasFiles, readDrop } from "@/features/assets/drops";
+import { AgentFields } from "@/features/chat/AgentFields";
 import { overlay } from "@/features/editor/ui";
 import { titleFromPrompt } from "@/features/plan/plan";
 import type { WorkspaceMode } from "@/features/plan/types";
@@ -56,8 +57,8 @@ const START_OPTIONS: StartOption[] = [
 ];
 
 /**
- * Starts a new video from a freeform description, optional files and length, starting view, canvas shape, and frame
- * rate, or skips straight into the full editor.
+ * Starts a new video from a freeform description, optional files and length, the agent's model, starting view,
+ * canvas shape, and frame rate, or skips straight into the full editor.
  */
 export function NewVideoDialog() {
   const open = useStore(overlay) === "new-video";
@@ -225,6 +226,8 @@ function NewVideoForm({
                 />
               </div>
             </div>
+
+            <AgentFields />
 
             <fieldset>
               <legend className="mb-1.5 text-label text-ink">

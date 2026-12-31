@@ -123,6 +123,14 @@ export function useAgentIn(
   return agentOf(models, pickedIn(chat, runs, picked, settings));
 }
 
+/** `agent` on another model, reasoning as hard as before when that can. */
+export const withModel = ({ effort }: Agent, model: Model): Agent => ({
+  model,
+  effort: model.reasoning_efforts.includes(effort)
+    ? effort
+    : model.default_reasoning_effort,
+});
+
 /** Pick what a chat goes on with, and what a new one starts with. */
 export function pickAgent(chat: string | null, { model, effort }: Agent) {
   if (chat !== null) {
@@ -141,6 +149,10 @@ export function pickAgent(chat: string | null, { model, effort }: Agent) {
 /** What a model is called, by its id; the id itself for one that is not offered here. */
 export const modelLabel = (models: Model[] | null, id: string): string =>
   models?.find((model) => model.id === id)?.label ?? id;
+
+/** A model and how hard it reasons, in one line. */
+export const agentLabel = (label: string, effort: Effort): string =>
+  `${label} · ${effortLabel(effort).toLowerCase()}`;
 
 /** The agent provider of a model that is offered here. */
 export const providerOf = (models: Model[] | null, id: string) =>
